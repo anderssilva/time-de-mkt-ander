@@ -2,9 +2,9 @@
 """Ranking de desempenho das publicações da empresa, comparando cada post com a própria conta.
 
 Uso (de dentro da pasta da empresa):
-  python3 desempenho.py . [--dias 90] [--canal instagram] [--json]
+  python3 desempenho.py . [--dias 90] [--rede instagram] [--json]
 
-Lê registro/publicacoes.csv (status "publicado", com alcance preenchido) e calcula, por post:
+Lê registro/conteudo.csv (status "publicado", com alcance numérico; stories ficam de fora) e calcula, por post:
   - MÚLTIPLO: alcance do post ÷ alcance mediano da conta no período (2,0 = o dobro do normal).
     Visualização bruta engana; o múltiplo mostra o que realmente funcionou para esta conta.
   - ENVIOS POR ALCANCE: compartilhamentos ÷ alcance (por mil). É o sinal mais forte de conteúdo que circula.
@@ -40,8 +40,9 @@ def main():
         sys.exit(__doc__)
     pasta = a[0]
     dias = int(a[a.index("--dias") + 1]) if "--dias" in a else 90
-    canal = a[a.index("--canal") + 1].lower() if "--canal" in a else None
-    arq = os.path.join(pasta, "registro", "publicacoes.csv")
+    flag = "--rede" if "--rede" in a else "--canal"
+    canal = a[a.index(flag) + 1].lower() if flag in a else None
+    arq = os.path.join(pasta, "registro", "conteudo.csv")
     if not os.path.exists(arq):
         sys.exit(f"Não encontrei {arq}.")
     with open(arq, encoding="utf-8", newline="") as f:
@@ -51,17 +52,20 @@ def main():
     for l in linhas:
         if l.get("status") != "publicado":
             continue
-        if canal and l.get("canal", "").lower() != canal:
+        rede = l.get("rede", "")
+        if "stor" in rede.lower() or "stor" in l.get("formato", "").lower():
             continue
-        d = data(l.get("data_publicacao"))
+        if canal and not rede.lower().startswith(canal):
+            continue
+        d = data(l.get("data"))
         if d and d < corte:
             continue
         alc = num(l.get("alcance"))
         if not alc:
             continue
-        posts.append({"id": l.get("id"), "data": str(d or ""), "canal": l.get("canal"), "formato": l.get("formato"),
+        posts.append({"id": l.get("id"), "data": str(d or ""), "canal": rede, "formato": l.get("formato"),
                       "pilar": l.get("pilar"), "gancho": l.get("gancho"), "alcance": alc,
-                      "envios": num(l.get("compartilhamentos")) or 0, "salvos": num(l.get("salvamentos")) or 0})
+                      "origem": l.get("origem"), "envios": num(l.get("compartilhamentos")) or 0, "salvos": num(l.get("salvamentos")) or 0})
     if len(posts) < 3:
         print(f"Só {len(posts)} publicação(ões) com alcance nos últimos {dias} dias: preencha as métricas no registro primeiro.")
         return
@@ -73,7 +77,7 @@ def main():
     posts.sort(key=lambda p: (-p["multiplo"], -p["envios_mil"]))
     acima = [p for p in posts if p["multiplo"] >= 1.5]
     padrao = {}
-    for k in ("formato", "pilar"):
+    for k in ("formato", "pilar", "origem"):
         cont = {}
         for p in acima:
             cont[p[k] or "(vazio)"] = cont.get(p[k] or "(vazio)", 0) + 1
@@ -84,15 +88,16 @@ def main():
         return
     print(f"DESEMPENHO · {len(posts)} publicações · últimos {dias} dias · alcance mediano {int(med)}")
     print("=" * 84)
-    print(f"  {'peça':<6}{'múltiplo':>9}{'envios/mil':>12}{'salvos/mil':>12}  formato      gancho")
+    print(f"  {'postagem':<9}{'múltiplo':>9}{'envios/mil':>12}{'salvos/mil':>12}  formato      gancho")
     for p in posts:
-        print(f"  {p['id']:<6}{p['multiplo']:>8.2f}x{p['envios_mil']:>12}{p['salvos_mil']:>12}  {str(p['formato'])[:11]:<12} {str(p['gancho'])[:34]}")
+        print(f"  {p['id']:<9}{p['multiplo']:>8.2f}x{p['envios_mil']:>12}{p['salvos_mil']:>12}  {str(p['formato'])[:11]:<12} {str(p['gancho'])[:34]}")
     print("-" * 84)
     print("  Repetir (melhores): " + ", ".join(p["id"] for p in posts[:3]))
     print("  Repensar (piores):  " + ", ".join(p["id"] for p in posts[-3:]))
     if acima:
         print("  Acima de 1,5x · formatos: " + ", ".join(f"{k} ({v})" for k, v in padrao["formato"]) +
-              " · pilares: " + ", ".join(f"{k} ({v})" for k, v in padrao["pilar"]))
+              " · pilares: " + ", ".join(f"{k} ({v})" for k, v in padrao["pilar"]) +
+              " · origem: " + ", ".join(f"{k} ({v})" for k, v in padrao["origem"]))
 
 
 if __name__ == "__main__":

@@ -18,7 +18,7 @@ description: Cria carrosséis para Instagram e LinkedIn de qualquer empresa, do 
 > **Quem executa:** na conversa principal (gerente), passe o trabalho ao cargo `redator` (texto) e `designer` (lâminas), que roda num modelo mais leve, e mostre ao responsável o que voltar (veja `${CLAUDE_PLUGIN_ROOT}/referencias/orquestracao.md`). Se você já é esse cargo, execute.
 
 ## Antes de começar
-1. Trabalhe dentro da **pasta da empresa** (a pasta onde o Claude Code foi aberto, que tem `00-contexto/` e `registro/`). Se a pasta atual não for de uma empresa, pergunte qual é. Identifique a peça (Pnnn, status "aprovado"). Pasta da peça: `03-producao/AAAA-MM/Sxx_Pnnn_tema/`.
+1. Trabalhe dentro da **pasta da empresa** (a pasta onde o Claude Code foi aberto, que tem `00-contexto/` e `registro/`). Se a pasta atual não for de uma empresa, pergunte qual é. Identifique a peça (Pnnn, escolhida pelo responsável e com status "pauta" ou "em produção" na aba conteudo). Pasta da peça: `03-producao/AAAA-MM/Sxx_Pnnn_tema/`.
 2. Leia: `contexto-ia.md`, `design.md`, `tom-de-voz.md`, `provas.md`, `compliance.md`, `fotos/fotos.md`, `01-plano/estrategia.md` e as melhorias incorporadas.
 3. Pergunte se o responsável já tem material para esta peça (artigo, roteiro de vídeo do mesmo tema, rascunho, foto específica) ou se quer do zero.
 - Ferramenta de registro: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/registro.py"` (abreviada abaixo como `registro.py`), sempre de dentro da pasta da empresa (o caminho da empresa nos comandos é `.`).
@@ -89,7 +89,7 @@ Com tudo aprovado, grave o `texto.md` na pasta da peça (é ele que o controle d
 ## Resposta no direct
 (mensagem pronta para quem mandar a palavra-chave, com o link do material)
 ```
-Os títulos dessas seções são fixos: o `postar.py` lê o arquivo e preenche a aba **postar** da planilha com eles.
+Os títulos dessas seções são fixos: o `postar.py` lê o arquivo e preenche a aba **conteudo** da planilha com eles.
 A legenda e o derivado para LinkedIn são escritos **depois** do texto das lâminas aprovado e validados numa mensagem só. Confira a legenda com `scripts/legenda.py` antes de mostrar.
 
 ## Passo 3. Identidade da empresa (uma vez por empresa)
@@ -127,7 +127,7 @@ Se ainda não existir `00-contexto/carrossel-marca.json`, crie a partir do `desi
 Abra **a folha de revisão** (`carrossel/folha-revisao.jpg`, gerada junto com as lâminas, com todas lado a lado) e confira: sequência, leitura, nada cortado, destaque no lugar certo, foto bem enquadrada, logo correto para o fundo, numeração. **Abra uma lâmina em tamanho real só se a folha mostrar um problema** nela: cada imagem aberta consome bastante do limite do plano. Mostre a folha ao responsável para ele ver a sequência.
 
 ## Passo 6. Encaminhar
-- Atualize a planilha: `registro.py atualizar . publicacoes Pnnn '{"status": "em revisão", "pasta": "..."}'`.
+- Atualize a planilha: `registro.py atualizar . conteudo Pnnn '{"status": "em produção"}'` (o id curto atualiza todas as linhas da peça).
 - Encaminhe para a skill **controle-qualidade** e depois **estrategista-marketing (revisão final)**.
 
 ## Alternativa editável (Canva)

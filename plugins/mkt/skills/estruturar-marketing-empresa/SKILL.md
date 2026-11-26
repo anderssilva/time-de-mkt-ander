@@ -42,7 +42,7 @@ Estrutura esperada, direto na pasta da empresa (se o modelo não for encontrado,
 ├── 03-producao/             AAAA-MM/Sxx_Pnnn_tema-curto/
 ├── 04-metricas/             leitura-AAAA-MM.md
 ├── 05-canais/               perfil-redes.md, artes-perfil/
-└── registro/                publicacoes.csv, ideias.csv, plano.csv, melhorias.csv, contatos.csv
+└── registro/                conteudo.csv (uma linha por postagem), contatos.csv, ideias.csv, plano.csv, melhorias.csv
 ```
 
 ## Regras de ouro
@@ -121,7 +121,7 @@ Com a estratégia aprovada, rode a skill **perfil-redes**: avaliação da bio, n
    - exportação de dados feita pelo usuário na própria rede social;
    - leitura pelo conector do Metricool (se já conectado);
    - leitura do perfil pelo navegador, com a conta do usuário logada e com a autorização dele.
-3. Para cada publicação antiga, grave uma linha com `registro.py adicionar . publicacoes '{...}'`, com pelo menos: data_publicacao, canal, formato, **gancho**, **angulo**, resumo, link e status "publicado", em ordem de data (os ids P001, P002… são gerados sozinhos). Gancho e ângulo são o que evita repetir conteúdo.
+3. Para cada publicação antiga, grave uma linha com `registro.py adicionar . conteudo '{...}'` (id `Pnnn-IG`, `Pnnn-LI`...), com pelo menos: data, rede, formato, **gancho**, **ângulo**, link do post e status "publicado", em ordem de data (os ids P001, P002… são gerados sozinhos). Gancho e ângulo são o que evita repetir conteúdo.
 4. Grave na aba plano os 3 meses do plano trimestral (`registro.py adicionar . plano '{...}'`).
 5. No modo Planilha Google, termine com o passo **Enviar** da referência e confira as cinco abas.
 
@@ -159,11 +159,11 @@ Com a estratégia aprovada, rode a skill **perfil-redes**: avaliação da bio, n
 
 ## Convenções que as skills de operação usam
 
-- **Peça:** número `Pnnn` sequencial por empresa, igual ao `id` em `registro/publicacoes.csv`. Ideias usam `Innn`; melhorias, `Mnnn`.
+- **Peça:** número `Pnnn` sequencial por empresa, que aparece no início do `id` da aba conteudo (`Pnnn-IG`, `Pnnn-S1`...). Ideias usam `Innn`; melhorias, `Mnnn`.
 - **Pasta da peça:** `03-producao/AAAA-MM/Sxx_Pnnn_tema-curto/` (Sxx = semana do ano).
 - **Pautas da semana:** `02-pautas/pautas-AAAA-Sxx.md`.
 - **Leitura mensal:** `04-metricas/leitura-AAAA-MM.md`.
-- **Status da peça:** ideia → aprovado → em produção → em revisão → pronto → agendado → publicado (ou descartado).
+- **Status da postagem (aba conteudo):** pauta → em produção → pronto (aprovado pelo responsável) → agendado → publicado (ou atrasado, cancelado).
 - **Ferramenta de registro:** `${CLAUDE_PLUGIN_ROOT}/scripts/registro.py` (iniciar, proximo, adicionar, atualizar, listar, repeticao, melhoria-parecida; no modo Planilha Google também fonte, espelhar, pendentes e sincronizado).
 - **Registro em Planilha Google:** toda rotina começa com **Baixar** e termina com **Enviar** (`${CLAUDE_PLUGIN_ROOT}/referencias/registro-planilhas.md`). O `registro.py` avisa quando faltar um dos dois.
 - **Jornada e skills de operação:** radar-pautas → estrategista-marketing (seleção) → roteiro-video / carrossel → editar-reels → controle-qualidade → estrategista-marketing (revisão final) → ok do responsável → agendar-publicacao → leitura-metricas. A skill rodar-semana-marketing conduz tudo na ordem.

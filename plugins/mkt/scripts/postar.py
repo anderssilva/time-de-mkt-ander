@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Monta as linhas da aba "postar" (central de postagem) a partir de uma peça pronta.
+"""Monta as linhas da aba "conteudo" (uma por postagem) a partir de uma peça pronta.
 
 Uso (de dentro da pasta da empresa):
   python3 postar.py <pasta da peça> --data DD/MM/AAAA --hora HH:MM --redes instagram,linkedin
@@ -19,6 +19,8 @@ Lê:
 
 Sem --registrar: mostra as linhas (JSON) para conferir. Com --registrar: grava com o registro.py
 (no modo Planilha Google, as linhas ficam pendentes para o passo "Enviar").
+Se a peça ainda tem a linha de pauta (id curto Pnnn), ela vira a primeira postagem e as colunas de
+planejamento (pilar, tema, gancho, ângulo, origem) são copiadas para as outras.
 Uma linha por rede (id Pnnn-IG, Pnnn-LI, Pnnn-TT, Pnnn-FB) e uma por story (Pnnn-S1, Pnnn-S2...).
 """
 import json, os, re, subprocess, sys
@@ -92,8 +94,9 @@ def main():
     stories = [x for x in arqs if re.fullmatch(rf"{P}-S\d\.\w+", x)]
     video = [x for x in arqs if x.lower().endswith((".mp4", ".mov"))]
     unica = [x for x in arqs if re.fullmatch(rf"{P}\.(png|jpg|jpeg)", x)]
-    base = {"data": op("--data"), "hora": op("--hora"), "marcações": op("--marcacoes"),
-            "link do material": op("--link-material"), "status": "pronto"}
+    marc = op("--marcacoes")
+    material = op("--link-material")
+    base = {"data": op("--data"), "hora": op("--hora"), "status": "pronto"}
     resp = achar(sec, "direct")
     primeiro = achar(sec, "primeiro coment")
     palavra = achar(sec, "palavra")
@@ -122,10 +125,11 @@ def main():
                 "id": f"{P}-{cod}", "rede": nome, "formato": f_rede,
                 "como publica": op("--como", "automático (Metricool)"),
                 "arquivos (link)": f"{link_final} (arquivos {q})",
-                "legenda (copiar e colar)": leg,
-                "primeiro comentário (fixar)": primeiro if cod == "IG" else "",
-                "palavra-chave": palavra, "resposta no direct (copiar e colar)": resp if cod == "IG" else "",
-                "figurinhas e instruções": "Conferir no ar no horário e fixar o primeiro comentário." if primeiro and cod == "IG" else ""}))
+                "legenda": leg,
+                "primeiro comentário": primeiro if cod == "IG" else "",
+                "palavra-chave": palavra, "resposta no direct": (resp + (f" Material: {material}" if material and material not in resp else "")).strip() if cod == "IG" and resp else "",
+                "instruções": " ".join(x for x in [f"Marcar: {marc}." if marc else "",
+                                                     "Conferir no ar e fixar o primeiro comentário." if primeiro and cod == "IG" else ""] if x)}))
     tab = stories_tabela(txt)
     for s in stories:
         n = re.search(r"-S(\d)", s).group(1)
@@ -137,11 +141,11 @@ def main():
         linhas.append(dict(base, **{
             "id": f"{P}-S{n}", "rede": "Instagram Stories", "formato": "story",
             "hora": base["hora"] if not quando else quando, "como publica": "manual (celular)",
-            "arquivos (link)": f"{link_final} (arquivo {s})", "legenda (copiar e colar)": "—",
-            "figurinhas e instruções": instr, "palavra-chave": palavra}))
+            "arquivos (link)": f"{link_final} (arquivo {s})", "legenda": "—",
+            "instruções": instr, "palavra-chave": palavra}))
     if not linhas:
         sys.exit(f"{P}: não reconheci nenhuma entrega em final/.")
-    faltam = [l["id"] for l in linhas if l["rede"] != "Instagram Stories" and not l["legenda (copiar e colar)"]]
+    faltam = [l["id"] for l in linhas if l["rede"] != "Instagram Stories" and not l["legenda"]]
     if faltam:
         print(f"AVISO: sem legenda para {faltam}. Confira as seções '## Legenda (Instagram)' / '## Legenda (LinkedIn)' do texto.", file=sys.stderr)
     if "--registrar" not in a:
@@ -149,15 +153,26 @@ def main():
             print(json.dumps(l, ensure_ascii=False))
         return
     emp = op("--empresa", ".")
+    sys.path.insert(0, AQUI)
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("registro", os.path.join(AQUI, "registro.py"))
+    reg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(reg)
+    existentes = {l["id"]: l for l in reg.ler(emp, "conteudo")}
+    plano = existentes.get(P) or next((l for i, l in existentes.items() if reg.peca(i) == P), {})
+    herdar = {k: plano.get(k, "") for k in reg.COLS_PECA if plano.get(k)}
+    curto_livre = P in existentes
     for l in linhas:
-        l = {k: v for k, v in l.items() if v != ""}
-        r = subprocess.run([sys.executable, os.path.join(AQUI, "registro.py"), "adicionar", emp, "postar", json.dumps(l, ensure_ascii=False)],
-                           capture_output=True, text=True)
-        if r.returncode != 0 and "já existe" in (r.stderr + r.stdout):
-            ident = l.pop("id")
-            r = subprocess.run([sys.executable, os.path.join(AQUI, "registro.py"), "atualizar", emp, "postar", ident, json.dumps(l, ensure_ascii=False)],
-                               capture_output=True, text=True)
-        print((r.stdout + r.stderr).strip())
+        l = {k: v for k, v in {**herdar, **l}.items() if v != ""}
+        ident = l["id"]
+        if ident in existentes:
+            l.pop("id")
+            reg.atualizar(emp, "conteudo", ident, l)
+        elif curto_livre:          # a linha de pauta (id curto) vira a primeira postagem
+            reg.atualizar(emp, "conteudo", P, l)
+            curto_livre = False
+        else:
+            reg.adicionar(emp, "conteudo", l)
 
 
 if __name__ == "__main__":

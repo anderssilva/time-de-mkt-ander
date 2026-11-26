@@ -13,7 +13,7 @@
 <Empresa>/                          (a pasta do projeto, no Drive ou no computador)
 ├── LEIA-ME.md                      guia do responsável
 ├── status-implantacao.md           andamento e histórico de atualizações
-├── Registro de marketing — <Empresa>   a Planilha Google (central de postagem)
+├── Registro de marketing — <Empresa>   a Planilha Google (abas conteudo, contatos, como usar)
 ├── 00-contexto/                    quem é a empresa (só os .md vivos na raiz)
 │   ├── briefing, design, estilo-video, tom-de-voz, provas, compliance, marcacoes...
 │   ├── materiais/                  marca (logos, fontes, manual), documentos, telas do produto, indice.md
@@ -32,7 +32,7 @@
 │                                   projeto de vídeo, folhas de revisão, prévias de trabalho, versoes/
 ├── 04-metricas/                    leitura-AAAA-MM.md
 ├── 05-canais/                      perfil-redes.md, relacionamento.md, artes do perfil
-├── registro/                       espelho local da planilha (CSV), fonte.json, registros de organização
+├── registro/                       espelho da planilha (conteudo, contatos) e memória interna (ideias, plano, melhorias)
 └── _lixeira/AAAA-MM-DD-motivo/     o que foi descartado (nunca apague de vez)
 ```
 
@@ -51,7 +51,7 @@
 
 ## Na prática
 - **Ao gerar qualquer arquivo**, salve direto no lugar certo: arquivos de trabalho em `<peça>/trabalho/`, lâminas em `<peça>/trabalho/carrossel/`, edição em `<peça>/trabalho/edicao/`.
-- **Nunca crie filas nem pacotes.** Para agendar ou mandar para a equipe, use o link da pasta `final/` da peça (no Drive) na aba `postar` da planilha. Se precisar mandar um .zip pelo chat, gere-o fora da pasta da empresa.
+- **Nunca crie filas nem pacotes.** Para agendar ou mandar para a equipe, use o link da pasta `final/` da peça (no Drive) na aba `conteudo` da planilha. Se precisar mandar um .zip pelo chat, gere-o fora da pasta da empresa.
 - **Ao corrigir um arquivo de contexto ou um texto**, edite o arquivo vivo. Antes de uma mudança grande, guarde a versão atual em `_historico/` (contexto) ou `trabalho/versoes/` (peça) com a data no nome.
 - **No início de cada semana** (Passo 0 da rodar-semana-marketing) e no fim de cada sessão, rode a auditoria:
   `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/organizar-pasta.py" .`

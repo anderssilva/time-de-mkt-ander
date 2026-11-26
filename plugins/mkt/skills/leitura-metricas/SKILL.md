@@ -24,7 +24,7 @@ description: Lê os resultados das publicações de uma empresa (pelo Metricool 
 - **Com o conector do Metricool:** busque as métricas por publicação da marca da empresa: alcance, curtidas, comentários, salvamentos, compartilhamentos, cliques, seguidores ganhos.
 - **Sem conector:** peça a exportação (CSV do Metricool ou da rede) ou prints. O que não vier fica vazio, nunca estimado.
 - Associe cada post a uma peça (Pnnn) pelo link ou pela data e legenda. Post sem peça no registro: crie a linha com status "publicado" e marque `origem` = "fora do fluxo".
-- Atualize cada peça: `registro.py atualizar . publicacoes Pnnn '{"alcance": "...", "salvamentos": "...", ...}'`.
+- Os números entram na aba conteudo pela sincronização semanal (skill sincronizar-metricool). Para completar à mão: `registro.py atualizar . conteudo Pnnn-IG '{"alcance": "...", "salvamentos": "...", ...}'` (uma linha por postagem).
 
 ## Como comparar (sempre)
 Rode `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/desempenho.py" . --dias 30` (semanal) ou `--dias 90` (mensal). Ele compara cada post com a **própria conta**, não com números brutos:

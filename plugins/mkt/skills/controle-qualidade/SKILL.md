@@ -74,7 +74,7 @@ Use os scripts da skill editar-reels quando instalados (`${CLAUDE_PLUGIN_ROOT}/s
    Veredito: APROVADO | REPROVADO · Nota técnica: x/10
    | # | Gravidade | Onde (tempo ou lâmina) | Problema | Correção sugerida |
    ```
-2. Atualize a planilha: `registro.py atualizar . publicacoes Pnnn '{"nota_qualidade": "x"}'`. Se reprovado, status "em produção".
+2. A nota fica só no `revisao-qualidade.md` (a planilha não guarda notas). Se reprovado, mantenha o status "em produção".
 3. Para problemas que podem se repetir, registre melhoria (origem "qualidade"), conferindo antes com `registro.py melhoria-parecida`. Se já existir, some 1 em `ocorrencias`.
-4. Se aprovado: status "em revisão" e encaminhe para a skill **estrategista-marketing, modo revisão final**.
+4. Se aprovado: mantenha o status "em produção" e encaminhe para a skill **estrategista-marketing, modo revisão final**.
 5. Na segunda reprovação da mesma peça, pare e leve a decisão ao responsável.

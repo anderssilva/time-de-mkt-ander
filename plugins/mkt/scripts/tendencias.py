@@ -83,11 +83,11 @@ def avaliar(t, gancho, reg=None, emp="."):
     if notas and notas[0][0] < 60:
         av.append("ganchos fracos (melhor abaixo de 60): reescreva antes de validar")
     repet = []
-    if reg and os.path.exists(os.path.join(emp, "registro", "publicacoes.csv")):
-        for tab in ("publicacoes", "ideias"):
+    if reg and os.path.exists(os.path.join(emp, "registro", "conteudo.csv")):
+        for tab in ("conteudo", "ideias"):
             try:
                 for l in reg.ler(emp, tab, avisar=False):
-                    nota = reg.parecido(t.get("tema", "") + " " + t.get("angulo", ""), l.get("tema", l.get("ideia", "")) + " " + l.get("angulo", ""))
+                    nota = reg.parecido(t.get("tema", "") + " " + t.get("angulo", ""), l.get("tema", l.get("ideia", "")) + " " + l.get("ângulo", l.get("angulo", "")))
                     if nota >= 0.5:
                         repet.append((nota, l.get("id", ""), l.get("tema", l.get("ideia", ""))))
             except SystemExit:

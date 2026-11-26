@@ -13,4 +13,4 @@ Dentro de cada peça, sempre o mesmo desenho:
 | `video-bruto/` | gravações que você envia | você |
 | `trabalho/` | todo o resto: `carrossel/` (laminas.json, html, png de trabalho), `edicao/`, telas, projeto de vídeo, folhas de revisão e `versoes/` | designer · editor de vídeo |
 
-**A equipe só abre `final/`** (pelo link da aba `postar` da planilha). Nunca copie as entregas para outras pastas (fila, saídas do chat): mova-se o link, não o arquivo.
+**A equipe só abre `final/`** (pelo link da aba `conteudo` da planilha). Nunca copie as entregas para outras pastas (fila, saídas do chat): mova-se o link, não o arquivo.

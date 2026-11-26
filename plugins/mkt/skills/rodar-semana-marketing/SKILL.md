@@ -36,7 +36,7 @@ Faça sempre, antes de qualquer outra coisa, e sem pular mesmo que o usuário pe
 2. Defina a semana (`AAAA-Sxx`, padrão ISO; padrão: a semana atual).
 
 ## Painel
-Monte e mostre o painel, lendo `registro/publicacoes.csv` (no modo Planilha Google, depois do passo Baixar), `02-pautas/` e as pastas das peças:
+Monte e mostre o painel, lendo `registro/conteudo.csv` (no modo Planilha Google, depois do passo Baixar; `registro.py semana .` mostra a agenda), `02-pautas/` e as pastas das peças:
 ```
 Semana AAAA-Sxx — [Empresa] — tema do mês: ...
 Pautas: proposta? selecionada? escolhida?
@@ -56,7 +56,7 @@ Melhorias propostas aguardando decisão: n
 | 5b | Geração das lâminas | carrossel | — |
 | 6 | Controle de qualidade | controle-qualidade | — |
 | 7 | Revisão final | estrategista-marketing (modo B) | dá o ok final |
-| 8 | `final/` da peça, aba postar e agendamento | agendar-publicacao | confirma |
+| 8 | `final/` da peça, linhas na aba conteudo e agendamento | agendar-publicacao | confirma |
 | 8b | Stories da semana | stories | aprova |
 | 8c | Relacionamento (2 a 3 vezes por semana): comentários, mensagens, contatos, comentários em outros perfis | relacionamento | aprova antes de enviar |
 | 9 | Métricas (sexta e fim do mês) | leitura-metricas | — |
@@ -72,6 +72,6 @@ Melhorias propostas aguardando decisão: n
 
 ## Fim do mês e do trimestre
 - Última semana do mês: tendências do mês seguinte e plano do mês (tendencias-setor).
-- Toda segunda de manhã, a tarefa agendada **sincronizar-metricool** atualiza a aba postar (status, link e números). Se ela não estiver criada, ofereça criar.
+- Toda segunda de manhã, a tarefa agendada **sincronizar-metricool** atualiza a aba conteudo (status, link e números). Se ela não estiver criada, ofereça criar.
 - Último dia útil do mês: leitura mensal (leitura-metricas) e melhorias (estrategista-marketing, modo C).
 - Última semana do trimestre: revisão com a skill estruturar-marketing-empresa (modo revisão).

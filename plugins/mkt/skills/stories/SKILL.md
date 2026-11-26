@@ -18,7 +18,7 @@ description: Escreve a sequência de Stories do dia ou da semana — quadro a qu
 > **Quem executa:** na conversa principal (gerente), passe a sequência ao cargo `redator` e mostre ao responsável o que voltar. Se você já é esse cargo, execute.
 
 ## Antes de começar
-1. Trabalhe dentro da pasta da empresa. Leia `contexto-ia.md`, `tom-de-voz.md`, `01-plano/estrategia.md` (funil e palavra-chave), `design.md` e as peças da semana (`registro/publicacoes.csv`).
+1. Trabalhe dentro da pasta da empresa. Leia `contexto-ia.md`, `tom-de-voz.md`, `01-plano/estrategia.md` (funil e palavra-chave), `design.md` e as peças da semana (`registro.py semana .`).
 2. Pergunte se há material do dia: bastidor, foto, print de resultado, pergunta de cliente, evento. Material real vale mais que arte.
 
 ## Regras da sequência
@@ -43,6 +43,6 @@ Stories também são uma peça, com número e pasta própria: `03-producao/AAAA-
 |---|---|---|---|---|---|---|
 | S1 | terça 08/12, manhã | ... | ... | ... | Enquete: "..." / "..." | ... |
 
-As artes saem em `trabalho/` (`S1.png` e `S1-previa.png`, que mostra onde vai a figurinha). Depois do ok, `finalizar-peca.py` monta `final/` (`Pnnn-S1.png`, `Pnnn-S1-previa.png`...) e o `postar.py` cria uma linha por story na aba **postar**.
+As artes saem em `trabalho/` (`S1.png` e `S1-previa.png`, que mostra onde vai a figurinha). Depois do ok, `finalizar-peca.py` monta `final/` (`Pnnn-S1.png`, `Pnnn-S1-previa.png`...) e o `postar.py` cria uma linha por story na aba **conteudo**.
 Passe os textos pelo `scripts/humanizar.py`. Os stories saem pelo celular (o responsável publica) ou pelo Meta Business Suite com o `assistente-navegador`, sempre com o ok antes de publicar.
-Depois de 24 horas, anote na coluna **observações** da linha do story na aba postar: visualizações do quadro 1 e do último, respostas, toques na figurinha e mensagens recebidas.
+Depois de 24 horas, anote na coluna **observações** da linha do story na aba conteudo: visualizações do quadro 1 e do último, respostas, toques na figurinha e mensagens recebidas.

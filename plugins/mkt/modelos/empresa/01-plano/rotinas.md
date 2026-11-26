@@ -7,8 +7,8 @@
 | Roteiros e textos | Após a escolha | roteiro-video / carrossel | `03-producao/.../roteiro.md` ou `texto.md` | Responsável | não |
 | Edição | Após a gravação | editar-reels | Plano de edição e depois o vídeo | Responsável aprova o plano | não |
 | Revisão | Antes do ok final | controle-qualidade → estrategista-marketing | `revisao-qualidade.md` e `revisao-estrategica.md` na pasta da peça | — | não |
-| Agendamento | Sexta | agendar-publicacao | `final/` de cada peça, aba **postar** da planilha e agendamentos no Metricool | Responsável confirma | não |
-| Sincronização Metricool → planilha | Segunda, 7h (automática, na nuvem) | sincronizar-metricool | status, link do post e números na aba postar | — | sim |
+| Agendamento | Sexta | agendar-publicacao | `final/` de cada peça, linhas na aba **conteudo** da planilha e agendamentos no Metricool | Responsável confirma | não |
+| Sincronização Metricool → planilha | Segunda, 7h (automática, na nuvem) | sincronizar-metricool | status, link do post e números na aba conteudo | — | sim |
 | Leitura semanal | Sexta | leitura-metricas | Métricas na planilha | — | sim / não |
 | Leitura mensal + melhorias | Último dia útil | leitura-metricas + estrategista-marketing | `04-metricas/leitura-AAAA-MM.md` e melhorias propostas | Responsável aprova melhorias | sim / não |
 | Plano trimestral | Última semana do trimestre | estruturar-marketing-empresa (revisão) | `01-plano/plano-AAAA-Tn.md` | Responsável | não |

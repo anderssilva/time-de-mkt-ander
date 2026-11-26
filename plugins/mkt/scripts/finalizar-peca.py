@@ -9,7 +9,7 @@ Uso (de dentro da pasta da empresa):
         projetos de vídeo, folhas de revisão, versões antigas)
 
 Por que existe: a equipe e o Metricool pegam os arquivos SEMPRE em <peça>/final/. A planilha
-(aba postar, coluna "arquivos (link)") aponta para essa pasta. Assim não há cópias em outras
+(aba conteudo, coluna "arquivos (link)") aponta para essa pasta. Assim não há cópias em outras
 pastas (fila, saídas do chat) nem dúvida sobre qual versão postar.
 
 Nomes em final/ (Pnnn = número da peça):
@@ -164,7 +164,7 @@ def main():
     if "--arrumar" in a:
         for f in arrumar(pasta):
             print(f"  - {f}")
-    print(f"{p}: final/ pronta. Use o link desta pasta na aba postar da planilha.")
+    print(f"{p}: final/ pronta. Use o link desta pasta na aba conteudo da planilha.")
 
 
 if __name__ == "__main__":

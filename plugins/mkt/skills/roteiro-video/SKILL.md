@@ -18,7 +18,7 @@ description: Escreve o roteiro de Reels, TikTok ou Shorts (30 a 90 segundos) de 
 > **Quem executa:** na conversa principal (gerente), passe o trabalho ao cargo `redator`, que roda num modelo mais leve, e mostre ao responsável o que voltar (veja `${CLAUDE_PLUGIN_ROOT}/referencias/orquestracao.md`). Se você já é esse cargo, execute.
 
 ## Antes de começar
-1. Trabalhe dentro da **pasta da empresa** (a pasta onde o Claude Code foi aberto, que tem `00-contexto/` e `registro/`). Se a pasta atual não for de uma empresa, pergunte qual é. Identifique a peça (Pnnn). A peça precisa estar com status "aprovado" em `registro/publicacoes.csv`; se não estiver, pergunte se deve seguir mesmo assim.
+1. Trabalhe dentro da **pasta da empresa** (a pasta onde o Claude Code foi aberto, que tem `00-contexto/` e `registro/`). Se a pasta atual não for de uma empresa, pergunte qual é. Identifique a peça (Pnnn). A peça precisa estar na aba conteudo (`registro.py listar . conteudo id=Pnnn`), escolhida pelo responsável; se não estiver, pergunte se deve seguir mesmo assim.
 2. Leia: `contexto-ia.md`, `tom-de-voz.md`, `estilo-video.md`, `provas.md`, `compliance.md`, `01-plano/estrategia.md` (funil e CTA) e as melhorias incorporadas.
 3. Pergunte se o responsável tem material para a peça (um vídeo de referência, um caso, uma tela para mostrar). Se houver vídeo de referência de outro criador, aproveite o gancho e a estrutura, nunca o conteúdo: o valor está na experiência da empresa.
 - Ferramenta de registro: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/registro.py"` (abreviada abaixo como `registro.py`), sempre de dentro da pasta da empresa (o caminho da empresa nos comandos é `.`).
@@ -75,9 +75,9 @@ C) ... (nota)
 ## Palavra-chave
 ## Resposta no direct
 ```
-Os títulos das seções são fixos: o `postar.py` lê o arquivo para preencher a aba **postar** da planilha.
+Os títulos das seções são fixos: o `postar.py` lê o arquivo para preencher a aba **conteudo** da planilha.
 
 ## Depois de escrever
 1. Grave o `roteiro.md` só com tudo aprovado (gancho escolhido, fala, legenda e LinkedIn).
-2. Com a aprovação: crie a pasta `video-bruto/` na peça, atualize a planilha (`registro.py atualizar . publicacoes Pnnn '{"gancho": "<final>", "cta": "...", "status": "em produção"}'`) e avise que o próximo passo é gravar e soltar os arquivos em `video-bruto/`.
+2. Com a aprovação: crie a pasta `video-bruto/` na peça, atualize a planilha (`registro.py atualizar . conteudo Pnnn '{"gancho": "<final>", "status": "em produção"}'`) e avise que o próximo passo é gravar e soltar os arquivos em `video-bruto/`.
 3. Depois da gravação, a skill **editar-reels** assume.

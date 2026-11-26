@@ -40,7 +40,7 @@ Entrada: `02-pautas/pautas-AAAA-Sxx.md`.
 4. Atualize a aba ideias: `decisao` = "recomendada" ou "descartada", com `motivo`.
 5. Apresente ao responsável para escolher. **Espere a escolha.**
 6. Para cada pauta escolhida:
-   - crie a peça: `registro.py adicionar . publicacoes '{"semana": "AAAA-Sxx", "canal": "...", "formato": "...", "pilar": "...", "tema": "...", "gancho": "...", "angulo": "...", "status": "aprovado", "origem": "Innn"}'` (o id Pnnn sai sozinho);
+   - crie a peça: `registro.py adicionar . conteudo '{"data": "dd/mm/aaaa", "rede": "...", "formato": "...", "pilar": "...", "tema": "...", "gancho": "...", "ângulo": "...", "status": "pauta", "origem": "Innn"}'` (o id Pnnn sai sozinho; o `postar.py` desdobra por rede depois);
    - crie a pasta `03-producao/AAAA-MM/Sxx_Pnnn_tema-curto/` e grave o caminho no campo `pasta`;
    - atualize a ideia: `decisao` = "escolhida", `virou_peca` = Pnnn.
 
@@ -63,11 +63,11 @@ Só revise peças com `revisao-qualidade.md` aprovado na pasta. Se não houver, 
    - **Aprovada:** nota geral ≥ 8 e nenhum critério abaixo de 6.
    - **Aprovada com ajustes:** ajustes pequenos e objetivos (até 3), listados.
    - **Reprovada:** volta para a produção com o motivo e o que mudar. Depois de 2 reprovações, a decisão passa para o responsável.
-4. Grave `revisao-estrategica.md` na pasta da peça (notas, veredito, ajustes). Atualize a planilha: `nota_estrategista`; status "em produção" se reprovada.
+4. Grave `revisao-estrategica.md` na pasta da peça (notas, veredito, ajustes). A nota fica só no arquivo (a planilha não guarda notas); se reprovada, status "em produção" (`registro.py atualizar . conteudo Pnnn ...`).
 5. Para cada problema que pode se repetir em outras peças, registre uma melhoria. Antes, procure se já existe: `registro.py melhoria-parecida . "<problema>"`.
    - Se existir: some 1 em `ocorrencias` (`registro.py atualizar . melhorias Mnnn '{"ocorrencias": "2"}'`).
    - Se não existir: `registro.py adicionar . melhorias '{"peca": "Pnnn", "origem": "estrategista", "problema": "...", "causa": "...", "regra_proposta": "...", "onde_aplicar": "arquivo ou skill"}'`.
-6. Se aprovada, peça o **ok final do responsável**. Com o ok: status "pronto", `aprovado_por` e `data_aprovacao` preenchidos. Só então a peça pode ir para a skill agendar-publicacao.
+6. Se aprovada, peça o **ok final do responsável**. Com o ok: `registro.py atualizar . conteudo Pnnn '{"status": "pronto"}'` ("pronto" significa aprovado pelo responsável). Só então a peça pode ir para a skill agendar-publicacao.
 
 ## Modo C. Melhorias do mês
 1. Liste as melhorias com status "proposta" e leia a leitura mensal de `04-metricas/`.

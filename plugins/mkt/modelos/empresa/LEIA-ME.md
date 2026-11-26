@@ -17,7 +17,7 @@ Metricool: conta [e-mail da empresa] · marca [nome] · redes conectadas: [lista
 | 7 | Controle de qualidade técnico | controle-qualidade | — |
 | 8 | Revisão estratégica final | estrategista-marketing | — |
 | 9 | Seu ok final | você | ✅ aprova |
-| 10 | `final/` da peça, aba postar da planilha e agendamento no Metricool | agendar-publicacao | ✅ confirma |
+| 10 | `final/` da peça, linhas na aba conteudo da planilha e agendamento no Metricool | agendar-publicacao | ✅ confirma |
 | 10b | Sincronização semanal Metricool → planilha (automática, segunda de manhã) | sincronizar-metricool | — |
 | 11 | Leitura de métricas e melhorias | leitura-metricas | ✅ aprova melhorias |
 
@@ -32,8 +32,8 @@ Para rodar a semana inteira em ordem, peça: **"Roda a semana de marketing da [e
 | `02-pautas/` | Radar semanal: pautas propostas e decisão. |
 | `03-producao/AAAA-MM/Sxx_Pnnn_tema/` | Uma pasta por peça: `texto.md`, `final/` (só o que vai ao ar) e `trabalho/` (o resto). |
 | `04-metricas/` | Leituras semanais e mensais dos resultados. |
-| Planilha `Registro de marketing` | Central de postagem (aba **postar**: o que publicar, quando e onde) e registro (publicações, ideias, plano, melhorias, contatos). |
-| `registro/` | Espelho local da planilha (não edite à mão). |
+| Planilha `Registro de marketing` | Aba **conteudo** (uma linha por postagem: o que publicar, quando, onde, com quais arquivos e textos, e os resultados), **contatos** e **como usar**. |
+| `registro/` | Espelho local da planilha e a memória interna do time (ideias, plano, melhorias). Não edite à mão. |
 | `_lixeira/` | O que foi descartado. Nada é apagado de vez. |
 | `status-implantacao.md` | Andamento da implantação. |
 
@@ -52,7 +52,7 @@ Para rodar a semana inteira em ordem, peça: **"Roda a semana de marketing da [e
 ## Regras da casa
 1. Nada vai ao ar sem: controle de qualidade aprovado, estrategista aprovado e o seu ok.
 2. Peça reprovada volta para a produção com as observações; depois de 2 voltas, a decisão é sua.
-3. Toda peça tem número (Pnnn), linha na aba `publicacoes` e uma linha por postagem na aba `postar`.
+3. Toda peça tem número (Pnnn) e uma linha por postagem na aba `conteudo` (Pnnn-IG, Pnnn-LI, Pnnn-S1...).
 4. Números, cases e depoimentos só saem de `00-contexto/provas.md`.
 5. Aprendizado aprovado vira regra no arquivo certo (estilo-video, tom-de-voz, design ou na skill). Se não virar regra, nada muda.
 6. Contexto desatualizado gera conteúdo errado: avise quando algo mudar na empresa.

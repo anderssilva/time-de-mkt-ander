@@ -2,6 +2,16 @@
 
 Como atualizar (qualquer versão): no Claude Code, peça "atualiza o time de marketing" (`/mkt:atualizar-time`) e depois digite `/reload-plugins`. Pelo Terminal: `claude plugin marketplace update time-de-mkt && claude plugin update mkt@time-de-mkt`.
 
+## 2.1.0 — 26/11/2026
+**Como atualizar:** pelo jeito normal acima. Na primeira atividade depois da atualização, o time junta sozinho os arquivos antigos `registro/publicacoes.csv` e `postar.csv` em `registro/conteudo.csv` (os antigos ficam em `registro/_legado/`). No modo Planilha Google, peça "migra a planilha para a 2.1": o time baixa as abas antigas, monta a aba **conteudo**, confere com você e só então apaga as abas que saem (com cópia de segurança na pasta).
+
+- **Planilha enxuta: 3 abas.** **conteudo** (uma linha por postagem, juntando as antigas postar e publicacoes), **contatos** (o Claude registra) e **como usar**. A aba semana virou a visão filtrada **Próximos 7 dias** dentro da aba conteudo. Ideias, plano e melhorias saem da planilha e ficam só como arquivos na pasta (memória interna do time).
+- **De 52 para 26 colunas.** 15 para a equipe (id, data, hora, rede, formato, status, como publica, arquivos, legenda, primeiro comentário, instruções, palavra-chave, resposta no direct, link do post, feito por), 5 de números preenchidos pelo Metricool e 6 de planejamento recolhidas (pilar, tema, gancho, ângulo, origem, observações). Saíram: semana, canal, resumo, cta, pasta, notas, aprovado por/data, cliques, seguidores ganhos, link do material (vai dentro da resposta no direct), marcações (vão em instruções), feito em e métricas em.
+- **Status em lista fechada:** pauta · em produção · pronto (aprovado) · agendado · publicado · atrasado · cancelado. Motivos vão em observações. Datas sempre de verdade, uma por linha (cada story tem a sua).
+- **Uma linha por rede:** Instagram e LinkedIn da mesma peça em linhas próprias, cada uma com a sua legenda. A linha de pauta (id curto Pnnn) vira a primeira postagem e o planejamento é copiado para as outras (`postar.py`). `registro.py atualizar . conteudo Pnnn` atualiza todas as linhas da peça.
+- **Sincronização com o Metricool** só marca "atrasado" nas redes conectadas ao Metricool (LinkedIn manual não é marcado por engano).
+- `desempenho.py` passa a ler a aba conteudo, deixa stories de fora e mostra também a origem (plano, tendência, derivado) dos posts acima de 1,5x.
+
 ## 2.0.0 — 26/11/2026
 **Como atualizar:** pelo jeito normal acima. Depois, em cada empresa:
 1. Na próxima semana planejada (ou pedindo "organiza a pasta"), o time roda a **auditoria da pasta** e mostra o que muda. Com o seu ok, ele monta `final/` e `trabalho/` em cada peça e manda para `_lixeira/` as cópias das filas e das saídas do chat. Nada é apagado, e links do Drive e agendamentos continuam funcionando. O que for dúvida (qual versão de um arquivo vale), ele pergunta.

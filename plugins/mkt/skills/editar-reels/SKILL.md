@@ -170,6 +170,6 @@ Localize na pasta da peça e pergunte só o que faltar: takes brutos, roteiro ap
 
 ## 7. Integração com a jornada
 38. **O plano de edição (etapa 5) é obrigatório e precisa de aprovação** antes de qualquer montagem. Grave-o também em `trabalho/edicao/plano.md`.
-39. Ao terminar a montagem e a sua própria revisão: atualize a planilha (`python3 "${CLAUDE_PLUGIN_ROOT}/scripts/registro.py" atualizar . publicacoes Pnnn '{"status": "em revisão"}'`) e encaminhe para a skill **controle-qualidade** (de preferência o agente separado) e depois **estrategista-marketing, revisão final**.
+39. Ao terminar a montagem e a sua própria revisão: atualize a planilha (`python3 "${CLAUDE_PLUGIN_ROOT}/scripts/registro.py" atualizar . conteudo Pnnn '{"status": "em produção"}'`) e encaminhe para a skill **controle-qualidade** (de preferência o agente separado) e depois **estrategista-marketing, revisão final**.
 40. Correções pedidas pelo responsável que valem para os próximos vídeos ("sempre faça assim") viram melhoria: registre com `registro.py adicionar . melhorias '{...}'` (origem "responsável") e ofereça atualizar o `estilo-video.md`.
 41. Nunca publique, agende ou envie nada. O agendamento é da skill agendar-publicacao, depois do ok final.

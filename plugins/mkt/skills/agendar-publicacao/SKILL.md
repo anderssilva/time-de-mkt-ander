@@ -1,6 +1,6 @@
 ---
 name: agendar-publicacao
-description: Leva as peças aprovadas ao ar: monta a pasta final/ da peça, preenche a aba "postar" da Planilha Google (a central de postagem da equipe, com arquivos, legenda, primeiro comentário, figurinhas e resposta no direct), agenda pelo Metricool com os arquivos do Drive ou, sem ele, publica pelo Chrome; marca os donos, prepara o recompartilhamento e mantém o registro. Use quando o usuário pedir "agenda as peças", "programa as publicações", "posta no Instagram", "sobe no Metricool", "marca como publicado", "prepara a planilha de postagem", "deixa pronto para a equipe postar", ou quando a skill rodar-semana-marketing chegar à etapa de agendamento. Nunca publica nem agenda nada sem confirmação explícita.
+description: Leva as peças aprovadas ao ar: monta a pasta final/ da peça, preenche a aba "conteudo" da Planilha Google (uma linha por postagem, a central da equipe, com arquivos, legenda, primeiro comentário, figurinhas e resposta no direct), agenda pelo Metricool com os arquivos do Drive ou, sem ele, publica pelo Chrome; marca os donos, prepara o recompartilhamento e mantém o registro. Use quando o usuário pedir "agenda as peças", "programa as publicações", "posta no Instagram", "sobe no Metricool", "marca como publicado", "prepara a planilha de postagem", "deixa pronto para a equipe postar", ou quando a skill rodar-semana-marketing chegar à etapa de agendamento. Nunca publica nem agenda nada sem confirmação explícita.
 ---
 
 # Agendar e registrar publicações
@@ -18,8 +18,8 @@ description: Leva as peças aprovadas ao ar: monta a pasta final/ da peça, pree
 ## Antes de começar
 1. Trabalhe dentro da **pasta da empresa** (a pasta onde o Claude Code foi aberto, que tem `00-contexto/` e `registro/`). Se a pasta atual não for de uma empresa, pergunte qual é.
 2. No modo Planilha Google, faça o passo **Baixar** (`${CLAUDE_PLUGIN_ROOT}/referencias/registro-planilhas.md`).
-3. Liste as peças prontas: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/registro.py" listar . publicacoes status=pronto`.
-   Só entram peças com `aprovado_por` e `data_aprovacao` preenchidos e com `revisao-qualidade.md` e `revisao-estrategica.md` aprovados na pasta. Se faltar algo, pare e diga o quê.
+3. Liste as peças prontas: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/registro.py" listar . conteudo status=pronto`.
+   Só entram peças com status "pronto" (dado só depois do ok final do responsável) e com `revisao-qualidade.md` e `revisao-estrategica.md` aprovados na pasta. Se faltar algo, pare e diga o quê.
 4. Leia `01-plano/rotinas.md` e `01-plano/estrategia.md` (canais e horários).
 
 ## Passo 1. Montar `final/` (uma vez por peça, depois do ok final)
@@ -33,16 +33,15 @@ Se a pasta da empresa estiver só no computador, avise: a equipe e o Metricool n
 - Leia `00-contexto/marcacoes.md`. Para cada peça, proponha quem marcar (donos das empresas e pessoas autorizadas, conforme o tema) com o @ de cada rede.
 - Se a lista estiver vazia, peça uma vez: "Quem devo marcar nas publicações? Me passe os donos das empresas e outras pessoas autorizadas, com o @ do Instagram e o perfil do LinkedIn, que eu guardo em `00-contexto/marcacoes.md` para as próximas."
 
-## Passo 4. Preencher a aba `postar` (central de postagem)
+## Passo 4. Preencher a aba `conteudo` (uma linha por postagem)
 Para cada peça, rode:
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/postar.py" <pasta da peça> --data DD/MM/AAAA --hora HH:MM --redes instagram,linkedin \
    --link-final "<link da pasta final/ no Drive>" [--link-material "<link do PDF da isca>"] [--marcacoes "@a @b"] [--como "manual (celular)"]
 ```
-O programa lê `final/` e as seções fixas do `texto.md`/`roteiro.md` (Legenda (Instagram), Legenda (LinkedIn), Primeiro comentário, Palavra-chave, Resposta no direct, tabela de Stories) e mostra **uma linha por postagem** (`Pnnn-IG`, `Pnnn-LI`, `Pnnn-S1`...). Mostre ao responsável um resumo:
+O programa lê `final/` e as seções fixas do `texto.md`/`roteiro.md` (Legenda (Instagram), Legenda (LinkedIn), Primeiro comentário, Palavra-chave, Resposta no direct, tabela de Stories) e mostra **uma linha por postagem** (`Pnnn-IG`, `Pnnn-LI`, `Pnnn-S1`...). Cada rede em que a empresa publica (estratégia) tem a sua linha, com a legenda daquela rede. A linha de pauta da peça (id curto) vira a primeira postagem e o planejamento é copiado para as outras. Mostre ao responsável um resumo:
 | id | Data e hora | Rede | Formato | Como publica | Arquivos | Legenda (início) | Marcações |
-Com o ok, rode de novo com `--registrar` e faça o passo **Enviar** da planilha. Ajustes finos (horário diferente por rede, instruções extras) vão direto com `registro.py atualizar . postar <id> '{...}'`.
-Atualize também a peça: `registro.py atualizar . publicacoes Pnnn '{"pasta": "<link da pasta da peça>"}'`.
+Com o ok, rode de novo com `--registrar` e faça o passo **Enviar** da planilha. Ajustes finos (horário diferente por rede, instruções extras) vão direto com `registro.py atualizar . conteudo <id> '{...}'`.
 
 ## Passo 5. Qual caminho de publicação
 1. **Conector do Metricool disponível:** seção Metricool (as linhas ficam `automático (Metricool)`).
@@ -56,21 +55,20 @@ Atualize também a peça: `registro.py atualizar . publicacoes Pnnn '{"pasta": "
 - O Metricool só busca arquivos do Drive se a conta do Metricool tiver o **Google Drive conectado** (Metricool → configurações da marca → conexões). Se der erro de mídia, peça ao responsável para conectar uma vez.
 - Agende com a legenda da linha e **os links dos arquivos de `final/` no Drive** como mídia, na ordem (lâminas `Pnnn-01`, `Pnnn-02`...; vídeo + capa). Primeiro comentário: use o campo de primeiro comentário do Metricool quando existir; se não, deixe na linha para a equipe.
 - Se o conector não aceitar a mídia, crie o rascunho com a legenda e peça ao responsável para anexar a mídia no planejador do Metricool, pelo link retornado.
-- Na aba postar: `status` = `agendado` e o link do agendamento em `observações`.
+- Na aba conteudo: `status` = `agendado` na linha da rede.
 
 ## Publicar pelo Chrome (quando não há Metricool)
 Requer o Claude no Chrome (extensão) ligado e o Chrome aberto.
 1. **Contas logadas:** peça ao responsável para entrar, no próprio Chrome, nas contas da empresa no **Instagram** (de preferência pelo **Meta Business Suite**, que permite agendar Instagram e Facebook) e no **LinkedIn**. O login é sempre dele: nunca digite senha nem códigos.
-2. **Uma peça por vez, com o assistente de navegador (modelo leve, economiza o limite do plano):** passe ao agente `assistente-navegador` a tarefa fechada: rede e conta, arquivos de `final/` na ordem, legenda da linha da aba postar, marcações e se é para publicar agora ou agendar. Ele prepara tudo e **para antes do botão final**.
+2. **Uma peça por vez, com o assistente de navegador (modelo leve, economiza o limite do plano):** passe ao agente `assistente-navegador` a tarefa fechada: rede e conta, arquivos de `final/` na ordem, legenda da linha da aba conteudo, marcações e se é para publicar agora ou agendar. Ele prepara tudo e **para antes do botão final**.
 3. **Confirmação peça por peça.** Mostre ao responsável o resumo que o agente devolveu. Só depois do "pode publicar" chame o agente de novo com "o usuário autorizou publicar esta peça" para clicar em **Publicar** ou **Agendar**.
 4. Se a página pedir algo inesperado (verificação, novo login, aceite de termos), pare e peça para o responsável resolver.
-5. Ao terminar, grave o link na aba postar (`link do post`, `status` = `publicado`).
+5. Ao terminar, grave na linha da aba conteudo: `link do post` e `status` = `publicado`.
 
 ## Recompartilhamento
 Depois de publicado, prepare uma mensagem curta e pronta para cada dono da lista de marcações, com o link do post e o pedido de recompartilhamento, na coluna `observações` da linha (ou mostre no chat). O envio é feito pelo responsável; não envie mensagens em nome dele.
 
 ## Registro
-- Aba **postar** é a referência do dia a dia: `agendado` ao agendar; `publicado` + `link do post` ao confirmar; `cancelado` com o motivo em `observações` se cair.
-- Aba **publicacoes** (uma linha por peça): `status` acompanha a principal postagem (Instagram) e `link` recebe o link do post.
+- A aba **conteudo** é a referência do dia a dia: `agendado` ao agendar; `publicado` + `link do post` ao confirmar; `cancelado` com o motivo em `observações`.
 - Os números entram toda semana pela skill **sincronizar-metricool** (tarefa agendada) ou pela equipe.
 - Nunca apague linhas. Ao terminar, faça o passo **Enviar** da planilha.
