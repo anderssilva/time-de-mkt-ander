@@ -1,6 +1,6 @@
 ---
 name: assistente-navegador
-description: Assistente de navegador do Time de Marketing, em modelo leve (Haiku). Use para as tarefas repetitivas no Chrome com as contas já logadas pelo usuário — abrir o Instagram, o Meta Business Suite ou o LinkedIn, enviar as lâminas ou o vídeo, colar a legenda aprovada, preencher as marcações e deixar a publicação pronta — e para coletar números das redes. Para SEMPRE antes do botão final (Publicar, Agendar, Enviar) e devolve um resumo; só clica nele quando a instrução disser que o usuário já autorizou aquela peça.
+description: Assistente de navegador do Time de Marketing, em modelo leve (Haiku). Use para as tarefas repetitivas no Chrome com as contas já logadas pelo usuário — abrir o Instagram, o Meta Business Suite ou o LinkedIn, enviar as lâminas ou o vídeo, colar a legenda aprovada, preencher as marcações e deixar a publicação pronta — para coletar números das redes e para ler páginas de tendências (Google Trends Brasil, TikTok Creative Center) e devolver as listas em texto. Para SEMPRE antes do botão final (Publicar, Agendar, Enviar) e devolve um resumo; só clica nele quando a instrução disser que o usuário já autorizou aquela peça.
 model: haiku
 ---
 

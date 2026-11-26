@@ -9,7 +9,7 @@ description: Pesquisa e propõe as pautas da semana para uma empresa, conferindo
 
 > **Arquivos recebidos:** todo arquivo que o usuário enviar no chat é guardado na pasta da empresa antes de ser usado, com `scripts/guardar-arquivo.py` (veja `${CLAUDE_PLUGIN_ROOT}/referencias/arquivos-recebidos.md`).
 
-> **Pasta organizada:** nada fica solto na raiz da pasta da empresa; salve cada arquivo direto no lugar certo (tudo de uma peça vai na pasta da peça). Veja `${CLAUDE_PLUGIN_ROOT}/referencias/organizacao-pasta.md`.
+> **Pasta organizada:** nada fica solto na raiz da pasta da empresa e só existe **uma versão viva** de cada arquivo (nada de `-v2` ou `-AAAA-MM-DD` ao lado do original). Na peça: `texto.md`, `final/` (só o que vai ao ar) e `trabalho/` (o resto). Veja `${CLAUDE_PLUGIN_ROOT}/referencias/organizacao-pasta.md`.
 
 > **Economia:** siga `${CLAUDE_PLUGIN_ROOT}/referencias/economia.md` (modelo certo para cada tarefa, folha de revisão em vez de abrir cada imagem, uma peça por conversa).
 
@@ -22,7 +22,8 @@ description: Pesquisa e propõe as pautas da semana para uma empresa, conferindo
 4. Defina a semana no formato `AAAA-Sxx` (semana do ano, padrão ISO). Padrão: a próxima semana.
 
 ## Passo 1. Entender a semana
-- Tema do mês e pilar foco (do plano trimestral).
+- Tema do mês e pilar foco (do plano trimestral) e o **plano do mês** (`01-plano/mes-AAAA-MM.md`): os temas de tendência **validados** para esta semana entram primeiro entre as candidatas, com a fonte e o gancho da pesquisa. Se o mês não tem pesquisa de tendências, sugira a skill **tendencias-setor** (sem travar a semana).
+- Se existir `01-plano/tendencias-AAAA-MM-Sxx.md` (passada semanal) com tema aprovado, inclua-o.
 - Cadência: quantas peças por canal e formato (da estratégia).
 - O que funcionou na própria conta: as 3 melhores peças dos últimos 60 dias pelo `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/desempenho.py" . --dias 60` (múltiplo sobre a mediana e envios por mil de alcance). Anote gancho, formato e pilar delas.
 - O que funciona no nicho: se houver `02-pautas/arquivo-referencias.md` com menos de 30 dias, use as referências de maior múltiplo como inspiração de gancho e formato (skill **referencias-nicho**). Se não houver ou estiver velho, sugira atualizar.
@@ -32,7 +33,7 @@ description: Pesquisa e propõe as pautas da semana para uma empresa, conferindo
 
 ## Passo 2. Pesquisar
 Use a busca na web. Para cada achado útil, guarde a fonte (link).
-- Notícias e mudanças do setor nas últimas 2 semanas.
+- Notícias e mudanças do setor nas últimas 2 semanas (o que a pesquisa do mês ainda não cobriu).
 - Perguntas e dores frequentes do público prioritário (fóruns, comentários, buscas).
 - Concorrentes listados no briefing: o que publicaram recentemente (só para não repetir e achar lacunas; nunca copiar).
 - Se o usuário trouxer um vídeo ou post de referência, use como ponto de partida e registre a origem.

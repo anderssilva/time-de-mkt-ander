@@ -9,7 +9,7 @@ description: Controle de qualidade técnico e independente de uma peça de marke
 
 > **Arquivos recebidos:** todo arquivo que o usuário enviar no chat é guardado na pasta da empresa antes de ser usado, com `scripts/guardar-arquivo.py` (veja `${CLAUDE_PLUGIN_ROOT}/referencias/arquivos-recebidos.md`).
 
-> **Pasta organizada:** nada fica solto na raiz da pasta da empresa; salve cada arquivo direto no lugar certo (tudo de uma peça vai na pasta da peça). Veja `${CLAUDE_PLUGIN_ROOT}/referencias/organizacao-pasta.md`.
+> **Pasta organizada:** nada fica solto na raiz da pasta da empresa e só existe **uma versão viva** de cada arquivo (nada de `-v2` ou `-AAAA-MM-DD` ao lado do original). Na peça: `texto.md`, `final/` (só o que vai ao ar) e `trabalho/` (o resto). Veja `${CLAUDE_PLUGIN_ROOT}/referencias/organizacao-pasta.md`.
 
 > **Economia:** siga `${CLAUDE_PLUGIN_ROOT}/referencias/economia.md` (modelo certo para cada tarefa, folha de revisão em vez de abrir cada imagem, uma peça por conversa).
 
@@ -30,7 +30,7 @@ Você confere, não opina sobre estratégia (isso é do estrategista). Seja obje
 Aprovado = **zero críticos e zero importantes**.
 
 ## Checklist de vídeo
-**Carrossel:** revise primeiro a `carrossel/folha-revisao.jpg` (todas as lâminas numa imagem só) e abra em tamanho real apenas as lâminas em que a folha mostrar dúvida (texto pequeno, corte, contraste). Isso economiza muito do limite do plano.
+**Carrossel:** revise primeiro a `trabalho/carrossel/folha-revisao.jpg` (todas as lâminas numa imagem só) e abra em tamanho real apenas as lâminas em que a folha mostrar dúvida (texto pequeno, corte, contraste). Isso economiza muito do limite do plano.
 
 Use os scripts da skill editar-reels quando instalados (`${CLAUDE_PLUGIN_ROOT}/skills/editar-reels/scripts/revisar.py <video> --palavras <words.json>`) e olhe as folhas de quadros.
 - Arquivo: 1080 × 1920, 9:16, áudio e vídeo com a mesma duração.

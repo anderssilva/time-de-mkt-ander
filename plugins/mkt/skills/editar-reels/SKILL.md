@@ -9,7 +9,7 @@ description: Edita vídeos curtos verticais (Reels, TikTok, Shorts, anúncios) d
 
 > **Arquivos recebidos:** todo arquivo que o usuário enviar no chat é guardado na pasta da empresa antes de ser usado, com `scripts/guardar-arquivo.py` (veja `${CLAUDE_PLUGIN_ROOT}/referencias/arquivos-recebidos.md`).
 
-> **Pasta organizada:** nada fica solto na raiz da pasta da empresa; salve cada arquivo direto no lugar certo (tudo de uma peça vai na pasta da peça). Veja `${CLAUDE_PLUGIN_ROOT}/referencias/organizacao-pasta.md`.
+> **Pasta organizada:** nada fica solto na raiz da pasta da empresa e só existe **uma versão viva** de cada arquivo (nada de `-v2` ou `-AAAA-MM-DD` ao lado do original). Na peça: `texto.md`, `final/` (só o que vai ao ar) e `trabalho/` (o resto). Veja `${CLAUDE_PLUGIN_ROOT}/referencias/organizacao-pasta.md`.
 
 > **Economia:** siga `${CLAUDE_PLUGIN_ROOT}/referencias/economia.md` (modelo certo para cada tarefa, folha de revisão em vez de abrir cada imagem, uma peça por conversa).
 
@@ -24,7 +24,7 @@ Por padrão: **uma única versão**, na **duração natural da fala**, **sem mex
 ## Onde as coisas ficam
 - Trabalhe dentro da **pasta da empresa** (a pasta onde o Claude Code foi aberto, que tem `00-contexto/` e `registro/`). Se a pasta atual não for de uma empresa, pergunte qual é. Identifique a peça (Pnnn).
 - Pasta da peça: `03-producao/AAAA-MM/Sxx_Pnnn_tema/`
-  - `roteiro.md` (aprovado) · `video-bruto/` (takes) · `edicao/` (trabalho: transcrição, cortes.json, aroll, composição) · `video-final/` (entrega `Pnnn-v1.mp4`, `Pnnn-v2.mp4`…)
+  - `roteiro.md` (aprovado) · `video-bruto/` (takes) · `trabalho/edicao/` (transcrição, cortes.json, aroll, composição e as versões `Pnnn-v1.mp4`, `Pnnn-v2.mp4`…) · `final/` (só a versão aprovada, montada pelo `finalizar-peca.py` depois do ok final)
 - Leia **antes de tudo**: `00-contexto/estilo-video.md` (como a empresa gosta da edição), `design.md` (cores, fonte, logo), `tom-de-voz.md`, `provas.md`, `compliance.md` e as melhorias incorporadas. O estilo-video.md manda sobre as preferências padrão desta skill; se houver conflito com uma regra técnica (rosto, sincronia, áreas da plataforma), a regra técnica vence e você avisa.
 - Se `estilo-video.md` estiver vazio, pergunte as preferências principais (legenda, logo, cartela final, música) e ofereça gravar as respostas nele.
 - **Motion graphics são o padrão:** todo vídeo leva animações por cima da gravação (títulos, números, listas, telas), seguindo a seção "Linguagem de motion" do `estilo-video.md` e a **amostra de estilo** em `00-contexto/referencias-video/amostra-estilo.mp4`. Olhe a amostra antes de compor e mantenha o mesmo padrão. Vídeo sem animação só quando o responsável pedir.
@@ -42,17 +42,17 @@ Por padrão: **uma única versão**, na **duração natural da fala**, **sem mex
 Fluxo típico dos scripts:
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/editar-reels/scripts/transcrever.py" <peça>/video-bruto <peça>/edicao/transcricao
-# escolha os trechos e escreva <peça>/edicao/cortes.json (formato no cabeçalho de cortes.py)
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/editar-reels/scripts/cortes.py" <peça>/edicao/cortes.json --palavras <peça>/edicao/transcricao --saida <peça>/edicao/aroll
+python3 "${CLAUDE_PLUGIN_ROOT}/skills/editar-reels/scripts/transcrever.py" <peça>/video-bruto <peça>/trabalho/edicao/transcricao
+# escolha os trechos e escreva <peça>/trabalho/edicao/cortes.json (formato no cabeçalho de cortes.py)
+python3 "${CLAUDE_PLUGIN_ROOT}/skills/editar-reels/scripts/cortes.py" <peça>/trabalho/edicao/cortes.json --palavras <peça>/trabalho/edicao/transcricao --saida <peça>/trabalho/edicao/aroll
 # monte o visual sobre o aroll com o HyperFrames, usando words.json para sincronizar tudo
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/editar-reels/scripts/revisar.py" <peça>/video-final/Pnnn-v1.mp4 --palavras <peça>/edicao/aroll/<versao>/words.json
+python3 "${CLAUDE_PLUGIN_ROOT}/skills/editar-reels/scripts/revisar.py" <peça>/trabalho/edicao/Pnnn-v1.mp4 --palavras <peça>/trabalho/edicao/aroll/<versao>/words.json
 ```
 
 ## Entrada esperada
 Localize na pasta da peça e pergunte só o que faltar: takes brutos, roteiro aprovado, telas ou provas a mostrar (prints, gravação de tela, link) ou "não há", destino (Reels, TikTok, Shorts, anúncio) e chamada para ação (do roteiro).
 
-**Medição de tempo (quando pedirem):** registre início e fim de cada etapa em `edicao/tempo.md` com o comando date, separando o tempo de trabalho do tempo esperando aprovação.
+**Medição de tempo (quando pedirem):** registre início e fim de cada etapa em `trabalho/edicao/tempo.md` com o comando date, separando o tempo de trabalho do tempo esperando aprovação.
 
 ## 1. Entender e perguntar (antes de editar)
 
@@ -164,12 +164,12 @@ Localize na pasta da peça e pergunte só o que faltar: takes brutos, roteiro ap
 36. Na entrega: duração real, volume (LUFS), o que mudou, o que ficou fora das regras e por quê, o que
     conferir no preview da plataforma. Mantenha versões anteriores com sufixo (v1, v2…). Se útil, entregue
     um `.srt` gerado do tempo das palavras.
-    **Capa do Reels:** entregue `video-final/Pnnn-capa.png` (1080 × 1920) com o gancho e o rosto dentro da janela central 1080 × 1440 (3:4), que é o que aparece na grade do perfil; nada importante nos 240 px de cima e de baixo. Regras em `${CLAUDE_PLUGIN_ROOT}/referencias/formatos-redes.md`.
+    **Capa do Reels:** entregue `trabalho/edicao/Pnnn-capa.png` (1080 × 1920) com o gancho e o rosto dentro da janela central 1080 × 1440 (3:4), que é o que aparece na grade do perfil; nada importante nos 240 px de cima e de baixo. Regras em `${CLAUDE_PLUGIN_ROOT}/referencias/formatos-redes.md`.
 37. **Reprodutível:** cortes num arquivo de dados (`cortes.json`) e visual gerado por script, para que
     ajustes de texto, tempo e layout não exijam refazer do zero.
 
 ## 7. Integração com a jornada
-38. **O plano de edição (etapa 5) é obrigatório e precisa de aprovação** antes de qualquer montagem. Grave-o também em `edicao/plano.md`.
+38. **O plano de edição (etapa 5) é obrigatório e precisa de aprovação** antes de qualquer montagem. Grave-o também em `trabalho/edicao/plano.md`.
 39. Ao terminar a montagem e a sua própria revisão: atualize a planilha (`python3 "${CLAUDE_PLUGIN_ROOT}/scripts/registro.py" atualizar . publicacoes Pnnn '{"status": "em revisão"}'`) e encaminhe para a skill **controle-qualidade** (de preferência o agente separado) e depois **estrategista-marketing, revisão final**.
 40. Correções pedidas pelo responsável que valem para os próximos vídeos ("sempre faça assim") viram melhoria: registre com `registro.py adicionar . melhorias '{...}'` (origem "responsável") e ofereça atualizar o `estilo-video.md`.
 41. Nunca publique, agende ou envie nada. O agendamento é da skill agendar-publicacao, depois do ok final.

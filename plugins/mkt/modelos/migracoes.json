@@ -1,4 +1,10 @@
 {
-  "descricao": "Mudanças de estrutura das pastas de empresa, por versão. O scripts/atualizar-pasta.py aplica, em ordem, as migrações mais novas que a 'Versão do modelo' da empresa. Cada item de 'mover' é [origem, destino], relativo à pasta da empresa; nada é apagado nem sobrescrito. Pastas e arquivos novos do modelo não precisam ser listados aqui: são criados automaticamente.",
-  "migracoes": []
+  "descricao": "Mudanças de estrutura das pastas de empresa, por versão. O scripts/atualizar-pasta.py aplica, em ordem, as migrações mais novas que a 'Versão do modelo' da empresa. Cada item de 'mover' é [origem, destino], relativo à pasta da empresa; nada é apagado nem sobrescrito. Pastas e arquivos novos do modelo não precisam ser listados aqui: são criados automaticamente. 'aviso' é mostrado ao responsável quando a migração é aplicada.",
+  "migracoes": [
+    {
+      "versao": "2.0.0",
+      "mover": [],
+      "aviso": "Arquitetura 2.0: cada peça passa a ter final/ (só o que vai ao ar) e trabalho/ (o resto); filas e saídas do chat (fila-metricool, Claude outputs) deixam de existir; uma versão viva de cada arquivo. Rode a auditoria: organizar-pasta.py . e, com o ok, --aplicar."
+    }
+  ]
 }

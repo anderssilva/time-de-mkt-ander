@@ -2,6 +2,20 @@
 
 Como atualizar (qualquer versão): no Claude Code, peça "atualiza o time de marketing" (`/mkt:atualizar-time`) e depois digite `/reload-plugins`. Pelo Terminal: `claude plugin marketplace update time-de-mkt && claude plugin update mkt@time-de-mkt`.
 
+## 2.0.0 — 26/11/2026
+**Como atualizar:** pelo jeito normal acima. Depois, em cada empresa:
+1. Na próxima semana planejada (ou pedindo "organiza a pasta"), o time roda a **auditoria da pasta** e mostra o que muda. Com o seu ok, ele monta `final/` e `trabalho/` em cada peça e manda para `_lixeira/` as cópias das filas e das saídas do chat. Nada é apagado, e links do Drive e agendamentos continuam funcionando. O que for dúvida (qual versão de um arquivo vale), ele pergunta.
+2. No modo Planilha Google, o time reorganiza a aba **postar** (novos cabeçalhos) e cria as abas **semana** e **como usar**. Planilhas em português usam `;` nas fórmulas (o time já sabe).
+3. Peça "cria a sincronização semanal do Metricool" para ter a tarefa agendada de toda segunda (uma por empresa).
+
+- **Pesquisa de tendências do mês:** nova skill `tendencias-setor` e programa `scripts/tendencias.py`. Na última semana do mês, o pesquisador varre Google Trends Brasil, notícias e regras do setor, TikTok Creative Center, redes, dúvidas reais do público, datas e concorrentes, cruza com a pauta da empresa (pauta × setor × assunto quente), decide "surfar ou pular", dá prioridade, urgência e nota aos ganchos. O responsável valida os temas e eles viram o `01-plano/mes-AAAA-MM.md`, que alimenta o radar de cada semana. Passada rápida semanal opcional. Novos modelos: `00-contexto/fontes-setor.md` e `01-plano/_modelo-mes.md`.
+- **Planilha como central de postagem:** nova tabela `postar` no registro (uma linha por postagem: arquivos, legenda, primeiro comentário, marcações, figurinhas, palavra-chave, resposta no direct, status, link e números), aba **semana** (o que postar nos próximos 7 dias) e aba **como usar** (manual da equipe, `modelos/como-usar-planilha.md`). Novo `scripts/postar.py` gera as linhas a partir de `final/` e do texto da peça; `registro.py semana` mostra a agenda e os atrasados. O envio para a planilha agora posiciona cada valor pelo nome da coluna.
+- **Sincronização semanal com o Metricool:** nova skill `sincronizar-metricool`. Lê o Metricool (posts, Reels e agendados) e grava na planilha publicado, link e números, marcando o que ficou atrasado. Cria a tarefa agendada de toda segunda, que roda na nuvem sem o computador ligado.
+- **Arquitetura de pastas 2.0:** uma versão viva de cada arquivo (versões anteriores em `_historico/` ou `trabalho/versoes/`); cada peça com `texto.md`, `final/` (só o que vai ao ar, com nomes padronizados) e `trabalho/` (o resto); fim das filas e cópias. Novo `scripts/finalizar-peca.py` e `organizar-pasta.py` reescrito como **auditoria** (raiz, saídas do chat e filas, versões paralelas, contexto, peças), com arrumação segura (`--aplicar`) e decisões do responsável (`--viva`, `--mover`). `atualizar-pasta.py` passa a mostrar avisos de versão.
+- **Agendamento:** `agendar-publicacao` monta `final/`, preenche a aba postar e agenda no Metricool com os arquivos do Drive.
+- **Textos com seções fixas** (Legenda (Instagram), Legenda (LinkedIn), Primeiro comentário, Palavra-chave, Resposta no direct) em carrosséis, roteiros e stories; stories passam a ser uma peça com número e pasta.
+- README, mapa da jornada e LEIA-ME do modelo atualizados.
+
 ## 1.9.0 — 02/11/2026
 **Como atualizar:** pelo jeito normal acima. Com o ok, o time ajusta as pastas das empresas sozinho (cria `05-canais/relacionamento.md` e a tabela `registro/contatos.csv`). No modo Planilha Google, acrescente a aba `contatos` (o time orienta).
 

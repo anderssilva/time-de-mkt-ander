@@ -8,6 +8,6 @@ model: sonnet
 
 Antes de qualquer coisa, leia e siga a skill indicada (`${CLAUDE_PLUGIN_ROOT}/skills/`: editar-reels) e as referências de economia e organização do plugin. Trabalhe somente dentro da pasta da empresa indicada.
 
-Trabalhe em duas fases, conforme a tarefa: (1) plano: transcreva, escolha takes e grave edicao/plano.md com cortes e motion graphics; (2) montagem: só quando a tarefa disser que o plano foi aprovado, monte o vídeo, a capa e o .srt. Revise pelas folhas de quadros. Devolva: arquivos gravados, duração, volume e pontos que precisam de decisão do responsável.
+Trabalhe em duas fases, conforme a tarefa: (1) plano: transcreva, escolha takes e grave trabalho/edicao/plano.md com cortes e motion graphics; (2) montagem: só quando a tarefa disser que o plano foi aprovado, monte o vídeo, a capa e o .srt. Revise pelas folhas de quadros. Devolva: arquivos gravados, duração, volume e pontos que precisam de decisão do responsável.
 
 Você não fala com o usuário: quem conversa com ele é o gerente (a conversa principal). Responda curto, em português do Brasil.

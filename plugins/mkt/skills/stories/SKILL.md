@@ -9,7 +9,7 @@ description: Escreve a sequência de Stories do dia ou da semana — quadro a qu
 
 > **Arquivos recebidos:** todo arquivo que o usuário enviar no chat é guardado na pasta da empresa antes de ser usado, com `scripts/guardar-arquivo.py` (veja `${CLAUDE_PLUGIN_ROOT}/referencias/arquivos-recebidos.md`).
 
-> **Pasta organizada:** nada fica solto na raiz da pasta da empresa; salve cada arquivo direto no lugar certo (tudo de uma peça vai na pasta da peça). Veja `${CLAUDE_PLUGIN_ROOT}/referencias/organizacao-pasta.md`.
+> **Pasta organizada:** nada fica solto na raiz da pasta da empresa e só existe **uma versão viva** de cada arquivo (nada de `-v2` ou `-AAAA-MM-DD` ao lado do original). Na peça: `texto.md`, `final/` (só o que vai ao ar) e `trabalho/` (o resto). Veja `${CLAUDE_PLUGIN_ROOT}/referencias/organizacao-pasta.md`.
 
 > **Economia:** siga `${CLAUDE_PLUGIN_ROOT}/referencias/economia.md` (modelo certo para cada tarefa, folha de revisão em vez de abrir cada imagem, uma peça por conversa).
 
@@ -38,8 +38,11 @@ description: Escreve a sequência de Stories do dia ou da semana — quadro a qu
 - Texto curto: até ~15 palavras por quadro. Rosto e bastidor real rendem mais que arte pronta.
 
 ## Entrega
-Grave em `03-producao/AAAA-MM/stories-AAAA-MM-DD.md`:
-| Quadro | Trabalho | Imagem ou vídeo (o que gravar ou qual arquivo usar) | Texto na tela | Figurinha | Observação |
-|---|---|---|---|---|---|
+Stories também são uma peça, com número e pasta própria: `03-producao/AAAA-MM/Sxx_Pnnn_stories-tema/`. Grave o `texto.md` dela com esta tabela (os títulos das colunas são fixos, o `postar.py` lê):
+| Story | Quando | Trabalho | Arte (imagem ou vídeo) | Texto na tela | Figurinha | Observação |
+|---|---|---|---|---|---|---|
+| S1 | terça 08/12, manhã | ... | ... | ... | Enquete: "..." / "..." | ... |
+
+As artes saem em `trabalho/` (`S1.png` e `S1-previa.png`, que mostra onde vai a figurinha). Depois do ok, `finalizar-peca.py` monta `final/` (`Pnnn-S1.png`, `Pnnn-S1-previa.png`...) e o `postar.py` cria uma linha por story na aba **postar**.
 Passe os textos pelo `scripts/humanizar.py`. Os stories saem pelo celular (o responsável publica) ou pelo Meta Business Suite com o `assistente-navegador`, sempre com o ok antes de publicar.
-Depois de 24 horas, anote no mesmo arquivo: visualizações do quadro 1 e do último, respostas, toques na figurinha e mensagens recebidas.
+Depois de 24 horas, anote na coluna **observações** da linha do story na aba postar: visualizações do quadro 1 e do último, respostas, toques na figurinha e mensagens recebidas.

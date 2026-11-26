@@ -9,7 +9,7 @@ description: Escreve o roteiro de Reels, TikTok ou Shorts (30 a 90 segundos) de 
 
 > **Arquivos recebidos:** todo arquivo que o usuário enviar no chat é guardado na pasta da empresa antes de ser usado, com `scripts/guardar-arquivo.py` (veja `${CLAUDE_PLUGIN_ROOT}/referencias/arquivos-recebidos.md`).
 
-> **Pasta organizada:** nada fica solto na raiz da pasta da empresa; salve cada arquivo direto no lugar certo (tudo de uma peça vai na pasta da peça). Veja `${CLAUDE_PLUGIN_ROOT}/referencias/organizacao-pasta.md`.
+> **Pasta organizada:** nada fica solto na raiz da pasta da empresa e só existe **uma versão viva** de cada arquivo (nada de `-v2` ou `-AAAA-MM-DD` ao lado do original). Na peça: `texto.md`, `final/` (só o que vai ao ar) e `trabalho/` (o resto). Veja `${CLAUDE_PLUGIN_ROOT}/referencias/organizacao-pasta.md`.
 
 > **Economia:** siga `${CLAUDE_PLUGIN_ROOT}/referencias/economia.md` (modelo certo para cada tarefa, folha de revisão em vez de abrir cada imagem, uma peça por conversa).
 
@@ -65,12 +65,17 @@ C) ... (nota)
 - Olhar para a lente; microfone de lapela; luz de frente
 - Salvar os arquivos em video-bruto/ dentro desta pasta
 
-## Legenda do post
+## Legenda (Instagram)
 (primeira linha forte, que segura sozinha nos 125 caracteres antes do "... mais"; até 2.200 caracteres; uma chamada para ação; até 3 hashtags específicas; sem link na legenda)
 
-## Derivado para LinkedIn (publicação manual)
+## Legenda (LinkedIn)
 (texto de 800 a 1.300 caracteres, primeira linha forte, sem hashtags em excesso, em primeira pessoa do sócio quando fizer sentido)
+
+## Primeiro comentário (fixar)
+## Palavra-chave
+## Resposta no direct
 ```
+Os títulos das seções são fixos: o `postar.py` lê o arquivo para preencher a aba **postar** da planilha.
 
 ## Depois de escrever
 1. Grave o `roteiro.md` só com tudo aprovado (gancho escolhido, fala, legenda e LinkedIn).

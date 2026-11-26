@@ -50,6 +50,8 @@ def plano(pasta):
         for m in sorted(migs, key=lambda x: num(x["versao"])):
             if num(m["versao"]) <= num(atual):
                 continue
+            if m.get("aviso"):
+                acoes.append(("aviso", m["aviso"], "", m["versao"]))
             for de, para in m.get("mover", []):
                 o, d = os.path.join(pasta, de), os.path.join(pasta, para)
                 if os.path.exists(o) and not os.path.exists(d):
@@ -73,6 +75,9 @@ def plano(pasta):
 def aplicar(pasta, acoes, nova):
     feitos = []
     for tipo, a, b, ver in acoes:
+        if tipo == "aviso":
+            feitos.append(f"aviso da versão {ver}: {a}")
+            continue
         if tipo == "mover":
             os.makedirs(os.path.dirname(os.path.join(pasta, b)) or pasta, exist_ok=True)
             shutil.move(os.path.join(pasta, a), os.path.join(pasta, b))
@@ -130,7 +135,7 @@ def main():
         if acoes:
             print("Mudanças que serão feitas (nada é apagado nem sobrescrito):")
             for tipo, x, y, ver in acoes:
-                print({"mover": f"  - mover {x} → {y}", "criar-pasta": f"  - criar pasta {x}/",
+                print({"aviso": f"  - AVISO da versão {ver}: {x}", "mover": f"  - mover {x} → {y}", "criar-pasta": f"  - criar pasta {x}/",
                        "copiar": f"  - copiar arquivo novo {x}"}[tipo])
         print("  - conferir colunas das planilhas de registro e registrar a versão no status-implantacao.md")
         return

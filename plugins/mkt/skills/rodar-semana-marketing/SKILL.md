@@ -9,7 +9,7 @@ description: Conduz a semana de marketing de uma empresa do começo ao fim, na o
 
 > **Arquivos recebidos:** todo arquivo que o usuário enviar no chat é guardado na pasta da empresa antes de ser usado, com `scripts/guardar-arquivo.py` (veja `${CLAUDE_PLUGIN_ROOT}/referencias/arquivos-recebidos.md`).
 
-> **Pasta organizada:** nada fica solto na raiz da pasta da empresa; salve cada arquivo direto no lugar certo (tudo de uma peça vai na pasta da peça). Veja `${CLAUDE_PLUGIN_ROOT}/referencias/organizacao-pasta.md`.
+> **Pasta organizada:** nada fica solto na raiz da pasta da empresa e só existe **uma versão viva** de cada arquivo (nada de `-v2` ou `-AAAA-MM-DD` ao lado do original). Na peça: `texto.md`, `final/` (só o que vai ao ar) e `trabalho/` (o resto). Veja `${CLAUDE_PLUGIN_ROOT}/referencias/organizacao-pasta.md`.
 
 > **Economia:** siga `${CLAUDE_PLUGIN_ROOT}/referencias/economia.md` (modelo certo para cada tarefa, folha de revisão em vez de abrir cada imagem, uma peça por conversa).
 
@@ -27,8 +27,9 @@ Faça sempre, antes de qualquer outra coisa, e sem pular mesmo que o usuário pe
 2. **Pasta da empresa:** rode `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/atualizar-pasta.py" .` para ver se a estrutura da pasta está igual à do modelo da versão instalada.
    - Se houver mudanças, **aplique você mesmo** com `--aplicar`: o programa cria pastas, copia arquivos novos, move o que mudou de lugar e acrescenta colunas no registro, sem apagar nem sobrescrever nada, e anota tudo no `status-implantacao.md`.
    - Mostre ao usuário a lista do que foi feito.
-3. **Organização:** rode `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/organizar-pasta.py" .`. Se houver arquivos soltos na raiz, mostre a lista com os destinos sugeridos e, com o ok, mova cada um (`--mover`). Repita no fim da sessão.
-4. **Registro:** se `registro/fonte.json` indicar Planilha Google, faça o passo **Baixar** de `${CLAUDE_PLUGIN_ROOT}/referencias/registro-planilhas.md` e, ao fim da sessão, o passo **Enviar**.
+3. **Organização:** rode a auditoria `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/organizar-pasta.py" .`. Mostre o resumo: as arrumações **seguras** (cópias, pacotes, arquivos de trabalho das peças) você faz com `--aplicar` depois do ok; as **decisões** (qual versão vale, de qual peça é uma imagem solta) você pergunta e resolve com `--viva` ou `--mover`. Repita no fim da sessão.
+4. **Registro:** se `registro/fonte.json` indicar Planilha Google, faça o passo **Baixar** de `${CLAUDE_PLUGIN_ROOT}/referencias/registro-planilhas.md` e, ao fim da sessão, o passo **Enviar**. Mostre também `registro.py semana .` (o que a equipe tem para postar nos próximos 7 dias e o que ficou atrasado).
+5. **Tendências:** se for a última semana do mês e não existir `01-plano/tendencias-<mês seguinte>.md`, proponha a pesquisa do mês (skill **tendencias-setor**) antes do radar. Se `01-plano/rotinas.md` disser "Tendências semanais: sim", faça a passada rápida.
 
 ## Antes de começar
 1. Trabalhe dentro da **pasta da empresa** (a pasta onde o Claude Code foi aberto, que tem `00-contexto/` e `registro/`). Se a pasta atual não for de uma empresa, pergunte qual é. Se a implantação não estiver concluída (`status-implantacao.md`), ofereça continuar com a skill estruturar-marketing-empresa.
@@ -46,7 +47,8 @@ Melhorias propostas aguardando decisão: n
 ## Ordem da jornada
 | # | Etapa | Skill | Aprovação do responsável |
 |---|---|---|---|
-| 1 | Radar de pautas (com referências do nicho e conteúdo-mãe, quando houver) | radar-pautas · referencias-nicho · reaproveitar | — |
+| 0b | Tendências do mês (última semana do mês) ou passada semanal | tendencias-setor | valida os temas quentes |
+| 1 | Radar de pautas (começa pelos temas validados do mês; referências do nicho e conteúdo-mãe, quando houver) | radar-pautas · referencias-nicho · reaproveitar | — |
 | 2 | Seleção | estrategista-marketing (modo A) | escolhe as pautas |
 | 3 | Roteiro ou texto | roteiro-video / carrossel | aprova |
 | 4 | Gravação | responsável | — |
@@ -54,7 +56,7 @@ Melhorias propostas aguardando decisão: n
 | 5b | Geração das lâminas | carrossel | — |
 | 6 | Controle de qualidade | controle-qualidade | — |
 | 7 | Revisão final | estrategista-marketing (modo B) | dá o ok final |
-| 8 | Agendamento | agendar-publicacao | confirma |
+| 8 | `final/` da peça, aba postar e agendamento | agendar-publicacao | confirma |
 | 8b | Stories da semana | stories | aprova |
 | 8c | Relacionamento (2 a 3 vezes por semana): comentários, mensagens, contatos, comentários em outros perfis | relacionamento | aprova antes de enviar |
 | 9 | Métricas (sexta e fim do mês) | leitura-metricas | — |
@@ -69,5 +71,7 @@ Melhorias propostas aguardando decisão: n
 - Se o responsável pedir para medir o tempo, registre início e fim de cada etapa em `02-pautas/tempo-AAAA-Sxx.md` com o comando date, separando o tempo de trabalho do tempo esperando aprovação.
 
 ## Fim do mês e do trimestre
+- Última semana do mês: tendências do mês seguinte e plano do mês (tendencias-setor).
+- Toda segunda de manhã, a tarefa agendada **sincronizar-metricool** atualiza a aba postar (status, link e números). Se ela não estiver criada, ofereça criar.
 - Último dia útil do mês: leitura mensal (leitura-metricas) e melhorias (estrategista-marketing, modo C).
 - Última semana do trimestre: revisão com a skill estruturar-marketing-empresa (modo revisão).

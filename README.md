@@ -1,6 +1,6 @@
 # Time de Marketing para Claude Code
 
-**Um departamento de marketing completo dentro do Claude Code, em português do Brasil.** Você implanta uma vez por empresa e, a partir daí, o time trabalha toda semana: pesquisa o que funciona no nicho, escreve roteiros e carrosséis, edita vídeos com motion graphics (animações de texto, números e telas), revisa com olhar independente, publica, responde, mede e aprende.
+**Um departamento de marketing completo dentro do Claude Code, em português do Brasil.** Você implanta uma vez por empresa e, a partir daí, o time trabalha todo mês e toda semana: pesquisa os assuntos quentes do setor, pesquisa o que funciona no nicho, escreve roteiros e carrosséis, edita vídeos com motion graphics (animações de texto, números e telas), revisa com olhar independente, publica, responde, mede e aprende.
 
 **Nada é publicado nem enviado sem a sua aprovação.**
 
@@ -42,14 +42,17 @@
 | **Roteiros de vídeo** | Roteiro de até 40 segundos com 3 ganchos com nota, folha de tempo, legenda conferida e derivado para o LinkedIn | Ganchos de 24 fórmulas em português · avisa trecho longo, gancho acima de 3 s e final que não retoma o começo · sem "cara de IA" |
 | **Edição de vídeo** | Vídeo cortado, com legendas, motion graphics na marca, trilha licenciada e capa do Reels | Funciona com gravação de celular · plano aprovado antes de montar · capa pronta para a grade do perfil |
 | **Revisão independente** | Nota do controle de qualidade e do estrategista antes do seu ok final | Quem revisa não participou da produção · segunda reprovação vai para você decidir |
+| **Tendências do mês** | Varredura antes do plano do mês (Google Trends Brasil, notícias do setor, redes, dúvidas reais, datas e concorrentes) cruzada com a pauta da empresa, com prioridade, "surfar ou pular" e ganchos com nota; passada rápida semanal opcional | Toda tendência com fonte · você valida os temas antes de qualquer produção · assunto quente que não conversa com a empresa é pulado |
+| **Central de postagem** | Planilha Google com as abas **semana** (o que postar nos próximos 7 dias), **postar** (uma linha por postagem com arquivos, legenda, primeiro comentário, figurinhas e resposta no direct) e **como usar** | A equipe posta sem abrir o Claude · arquivos sempre da pasta `final/` da peça · números atualizados toda segunda pelo Metricool |
 | **Publicação** | Agendamento pelo Metricool ou publicação pelo Chrome, com marcações e mensagens de recompartilhamento para os donos | Para sempre antes do botão final · o login é sempre seu · uma peça por vez com o seu ok |
 | **Relacionamento** | Comentários classificados e respondidos, mensagens diretas, comentários em outros perfis, stories e registro de contatos | Possíveis clientes primeiro · no máximo dois acompanhamentos · nada é enviado sem aprovação |
 | **Perfil das redes** | Nota de 0 a 100 do perfil do Instagram, avaliação do LinkedIn e do site, 2 ou 3 versões de cada texto, capas dos destaques e banner na marca | A partir dos prints reais · comparação com concorrentes · antes e depois registrados |
 | **Pesquisa do nicho** | Arquivo de referências ordenado pelo múltiplo de cada vídeo sobre a média do próprio perfil | Mostra o que realmente funcionou, não o que só tem muitas visualizações · inspira, nunca copia |
 | **Reaproveitamento** | Um vídeo longo, palestra, podcast, artigo ou reunião vira uma semana de peças | Cada peça se sustenta sozinha · ganchos com nota · sem repetir pautas |
 | **Métricas que ensinam** | Leitura semanal e mensal com múltiplo sobre a mediana da conta, envios e salvamentos por alcance | Erros e acertos viram regras aprovadas por você · a nova versão chega para todas as empresas |
-| **Memória da empresa** | Registro de publicações, ideias, plano, melhorias e contatos, em Planilha Google com link ou em arquivos | Confere repetição de pautas · nada é apagado · pasta sempre organizada · arquivos do chat guardados no lugar certo |
+| **Memória da empresa** | Registro de postagens, publicações, ideias, plano, melhorias e contatos, em Planilha Google com link ou em arquivos | Confere repetição de pautas · nada é apagado · pasta sempre organizada · arquivos do chat guardados no lugar certo |
 | **Economia do plano** | Gerente no Opus e cargos em Sonnet e Haiku, folhas de revisão em vez de abrir cada imagem | Rende mais no limite do plano Pro sem perder qualidade nas decisões |
+| **Pasta enxuta** | Uma versão viva de cada arquivo; em cada peça só `texto.md`, `final/` (o que vai ao ar) e `trabalho/` (o resto); auditoria semanal que arruma sozinha o que é seguro | Sem filas nem cópias · nada é apagado (vai para `_lixeira/`) · você decide o que é dúvida |
 | **Sempre em dia e em português** | Atualização conferida no início de cada atividade e respostas sempre em português do Brasil | Pergunta antes de atualizar · ajusta as pastas sozinho, sem apagar nada |
 
 ---
@@ -58,8 +61,9 @@
 | Ciclo | Quando | O que acontece |
 |---|---|---|
 | **1. Implantação** | Uma vez por empresa (revista a cada trimestre) | Monta a pasta da empresa e todo o contexto que o time precisa, incluindo o perfil das redes |
+| **1b. Mês** | Última semana de cada mês | Pesquisa de tendências (pauta × setor × assuntos quentes) → **você valida os temas** → plano do mês |
 | **2. Semana** | Toda semana | Radar de pautas (com referências do nicho e conteúdo-mãe) → seleção do estrategista → **você escolhe** → roteiro ou texto → **você aprova** → gravação → edição ou lâminas → controle de qualidade → revisão final → **seu ok** → publicação |
-| **3. Dia a dia** | 2 a 3 vezes por semana | Stories, comentários e mensagens respondidos em lote (**você aprova antes de enviar**), contatos registrados com o próximo passo |
+| **3. Dia a dia** | Todo dia e 2 a 3 vezes por semana | A equipe posta pela aba **semana** da planilha; toda segunda a sincronização com o Metricool atualiza status, links e números. Stories, comentários e mensagens respondidos em lote (**você aprova antes de enviar**), contatos registrados com o próximo passo |
 | **4. Métricas e melhoria** | Semanal e mensal | Leitura pelo múltiplo sobre a própria conta, melhorias propostas, **você aprova**, viram regras |
 | **5. Trimestre** | A cada 3 meses | Revisão da estratégia, do perfil das redes e novo plano |
 
@@ -72,15 +76,15 @@ A conversa principal é o **gerente de marketing**: conversa com você, decide, 
 |---|---|---|
 | **Gerente** (conversa principal) | Opus | Conversa, aprovações, decisões, padrões (diagnóstico, estratégia, design), distribuição das tarefas |
 | Estrategista | Sonnet | Seleção de pautas, revisão final, melhorias do mês |
-| Pesquisador | Sonnet | Referências do nicho, apoio ao radar |
+| Pesquisador | Sonnet | Tendências do mês e da semana, referências do nicho, apoio ao radar |
 | Redator | Sonnet | Roteiros, textos de carrossel, legendas, stories, reaproveitamento, LinkedIn |
 | Designer | Sonnet | Lâminas, PDF, folha de revisão, artes do perfil |
 | Editor de vídeo | Sonnet | Plano de edição, montagem com motion graphics, capa |
 | Controle de qualidade | Sonnet | Revisão técnica independente |
 | Social media | Sonnet | Perfil das redes e do site |
 | Relacionamento | Sonnet | Comentários, mensagens diretas, comentários em outros perfis, contatos |
-| Operador | Haiku | Organizar a pasta, guardar arquivos, sincronizar a planilha, conferir versão |
-| Assistente de navegador | Haiku | Preparar publicações e ler perfis no Chrome (para antes do botão final) |
+| Operador | Haiku | Auditoria da pasta, montar `final/` e a aba postar, guardar arquivos, sincronizar a planilha, conferir versão |
+| Assistente de navegador | Haiku | Preparar publicações, ler perfis, Google Trends e TikTok Creative Center no Chrome (para antes do botão final) |
 
 Os cargos não falam com você: o gerente mostra o que eles entregam e pede as suas aprovações.
 
@@ -92,6 +96,7 @@ Todos começam com `/mkt:`. Você também pode simplesmente pedir em português 
 | `/mkt:estruturar-marketing-empresa` | Implanta o marketing de uma empresa (e faz a revisão trimestral) |
 | `/mkt:briefing-empresa` | Levanta o contexto da empresa (chamado pela implantação) |
 | `/mkt:rodar-semana-marketing` | Conduz a semana, com painel e na ordem certa |
+| `/mkt:tendencias-setor` | Pesquisa de tendências antes do plano do mês (e passada semanal), cruzando pauta × setor × assuntos quentes |
 | `/mkt:radar-pautas` | Pesquisa e propõe pautas, sem repetir o que já foi feito |
 | `/mkt:referencias-nicho` | Arquivo de referências do nicho, ordenado pelo que realmente funcionou |
 | `/mkt:reaproveitar` | Um conteúdo longo vira uma semana de peças |
@@ -101,7 +106,8 @@ Todos começam com `/mkt:`. Você também pode simplesmente pedir em português 
 | `/mkt:editar-reels` | Edição do vídeo a partir da gravação, com motion graphics e capa |
 | `/mkt:stories` | Sequência de stories com figurinhas e caminho para a mensagem |
 | `/mkt:controle-qualidade` | Revisão técnica por checklist |
-| `/mkt:agendar-publicacao` | Agendamento ou publicação pelo Chrome, marcações e recompartilhamento |
+| `/mkt:agendar-publicacao` | Monta `final/`, preenche a aba postar da planilha, agenda pelo Metricool (com os arquivos do Drive) ou publica pelo Chrome |
+| `/mkt:sincronizar-metricool` | Puxa do Metricool status, links e números para a planilha e cria a tarefa agendada de toda segunda |
 | `/mkt:relacionamento` | Comentários, mensagens diretas, comentários em outros perfis e contatos |
 | `/mkt:perfil-redes` | Nota do perfil, propostas de bio, destaques e LinkedIn, capas e banner na marca |
 | `/mkt:leitura-metricas` | Resultados pelo múltiplo sobre a própria conta, leitura mensal e aprendizados |
@@ -119,8 +125,10 @@ Pequenos programas em Python, sem internet e sem enviar nada para fora, que o ti
 | `desempenho.py` | Ranking dos posts pelo múltiplo sobre a mediana da conta e por envios e salvamentos por mil de alcance |
 | `referencias.py` | Ordena os vídeos de outros perfis pelo múltiplo sobre a mediana de cada perfil e identifica a fórmula do gancho |
 | `renderizar.py` · `artes-perfil.py` | Lâminas dos carrosséis, PDF, capas de destaques e banner do LinkedIn na marca, com folha de revisão |
-| `registro.py` | Registro de publicações, ideias, plano, melhorias e contatos, com controle de repetição |
-| `organizar-pasta.py` · `guardar-arquivo.py` · `atualizar-pasta.py` | Pasta sempre organizada, arquivos do chat no lugar certo e estrutura atualizada sem apagar nada |
+| `registro.py` | Registro de postagens, publicações, ideias, plano, melhorias e contatos, com controle de repetição e a agenda da semana (`semana`) |
+| `tendencias.py` | Organiza a pesquisa de tendências: prioridade, urgência, "surfar ou pular", nota dos ganchos e comparação com o que já foi publicado |
+| `finalizar-peca.py` · `postar.py` | Monta `final/` da peça com nomes padronizados e gera as linhas da aba postar a partir do texto da peça |
+| `organizar-pasta.py` · `guardar-arquivo.py` · `atualizar-pasta.py` | Auditoria da pasta (raiz, filas e cópias, versões paralelas, peças), uma versão viva de cada arquivo, arquivos do chat no lugar certo e estrutura atualizada sem apagar nada |
 | `verificar-atualizacao.py` · `inicio-sessao.py` | Versão sempre em dia e português garantido |
 
 ## Requisitos
@@ -191,11 +199,13 @@ Peça: **"Roda a semana de marketing da [empresa]."**
 
 | Momento | O que você faz | Tempo |
 |---|---|---|
+| Última semana do mês | Valida os temas quentes do mês seguinte | 10 min |
 | Segunda | Escolhe as pautas e aprova os textos (em lote) | 20 a 30 min |
 | Gravação | Grava os vídeos seguindo os roteiros, de preferência todos de uma vez | 30 min |
 | Durante a semana | Aprova o plano de edição | 5 min por vídeo |
 | 2 a 3 vezes por semana | Aprova as respostas e mensagens do relacionamento | 10 min |
-| Sexta | Dá o ok final nas peças prontas | 15 min |
+| Sexta | Dá o ok final nas peças prontas e confirma a aba postar | 15 min |
+| Todo dia (equipe) | Abre a aba **semana** da planilha e posta o que for manual | 5 a 15 min |
 
 ## Onde ficam as coisas
 O time separa o **motor** dos **dados**:
@@ -209,13 +219,20 @@ O time separa o **motor** dos **dados**:
 Marketing-Padaria/               a pasta da empresa (o projeto)
 ├── LEIA-ME.md                   guia de operação do responsável
 ├── status-implantacao.md        andamento e versão do modelo
-├── 00-contexto/                 briefing, design, estilo de vídeo, tom, provas, regras do setor, fotos, materiais recebidos
-├── 01-plano/                    estratégia, plano do trimestre, rotinas
+├── Registro de marketing        a Planilha Google (semana, postar, como usar e o registro)
+├── 00-contexto/                 só os .md vivos: briefing, design, estilo de vídeo, tom, provas, fontes do setor...
+│   ├── materiais/ fotos/ referencias-design/ referencias-video/
+│   └── _historico/              versões anteriores
+├── 01-plano/                    estratégia, plano do trimestre, rotinas, tendências e plano de cada mês
 ├── 02-pautas/                   pautas de cada semana, referências do nicho
-├── 03-producao/                 uma pasta por peça (AAAA-MM/Sxx_Pnnn_tema) e stories
+├── 03-producao/AAAA-MM/Sxx_Pnnn_tema/
+│   ├── texto.md                 texto vivo com as legendas (ou roteiro.md)
+│   ├── final/                   SÓ o que vai ao ar (Pnnn-01.png, Pnnn.mp4, Pnnn-S1.png...)
+│   └── trabalho/                todo o resto (html, edição, telas, versões)
 ├── 04-metricas/                 leituras mensais
 ├── 05-canais/                   perfil das redes, artes do perfil, relacionamento
-└── registro/                    publicações, ideias, plano, melhorias e contatos
+├── registro/                    espelho local da planilha
+└── _lixeira/                    o que foi descartado (nada é apagado de vez)
 ```
 
 Estrutura deste repositório:
@@ -265,8 +282,19 @@ O diagnóstico pede os prints do Instagram, do LinkedIn (empresa e sócios), do 
 - `/mkt:referencias-nicho`: 8 a 15 perfis observados, os 12 vídeos recentes de cada, ordenados pelo **múltiplo sobre a mediana do próprio perfil**, com a fórmula do gancho e como a empresa faria a versão dela.
 - `/mkt:reaproveitar`: garimpa os melhores momentos de um conteúdo longo e propõe uma semana de 5 a 8 peças independentes.
 
+### Tendências do mês
+- `/mkt:tendencias-setor` na última semana do mês: o pesquisador varre Google Trends Brasil (em alta, termos do setor, buscas em ascensão), notícias e regras do setor, TikTok Creative Center e redes, dúvidas reais do público, datas e concorrentes.
+- O `tendencias.py` cruza com a pauta da empresa, dá prioridade e urgência, decide **surfar ou pular** e dá nota aos ganchos. Você valida; os aprovados viram o `01-plano/mes-AAAA-MM.md` e alimentam o radar de cada semana.
+- Passada rápida semanal opcional (`Tendências semanais: sim` nas rotinas): no máximo 3 temas, e só troca uma pauta da semana com o seu ok.
+
+### Central de postagem e Metricool
+- **Aba semana:** o que postar de ontem até daqui a 7 dias (fórmula). **Aba postar:** uma linha por postagem, com link da pasta `final/` no Drive, legenda pronta, primeiro comentário, marcações, figurinhas, palavra-chave e resposta no direct. **Aba como usar:** o passo a passo da equipe.
+- O Metricool agenda direto com os arquivos do Drive (com o Google Drive conectado na conta do Metricool).
+- **Toda segunda, 6h47**, a tarefa agendada `sincronizar-metricool` roda na nuvem (sem o computador ligado), marca o que foi publicado, cola o link, preenche os números e aponta o que ficou atrasado ou sem agendamento.
+
 ### Registro, marcações e organização
 - Registro em **Planilha Google com link** (a equipe edita pelo celular; cópia de segurança na pasta) ou em **arquivos CSV**.
+- **Pasta enxuta:** uma versão viva de cada arquivo e, em cada peça, `final/` + `trabalho/`. A auditoria (`organizar-pasta.py`) faz sozinha o que é seguro e pergunta o que é dúvida.
 - **Donos das empresas** e pessoas autorizadas em `00-contexto/marcacoes.md`: marcados nas publicações e com mensagem pronta para recompartilhar.
 - Arquivos enviados no chat são copiados para a pasta certa e anotados em `00-contexto/materiais/indice.md`; nada fica solto na raiz.
 
@@ -291,10 +319,11 @@ O que mudou em cada versão, e se alguma exige um passo extra, está no [CHANGEL
 ## Ferramentas externas
 | Ferramenta | Uso | Plano |
 |---|---|---|
-| Metricool | Agendamento e métricas | Gratuito (1 marca por conta; sem LinkedIn) |
+| Metricool | Agendamento (com arquivos do Drive) e métricas da sincronização semanal | Gratuito (1 marca por conta; sem LinkedIn) |
 | Chrome com o Claude no Chrome | Publicar, agendar e ler perfis sem Metricool, com as contas logadas por você | Gratuito |
 | Meta Business Suite | Agendar Instagram e Facebook pelo navegador | Gratuito |
-| Google Planilhas | Registro com link (opcional) | Conector do Claude |
+| Google Planilhas · Google Drive | Central de postagem e registro; links da pasta `final/` | Conectores do Claude |
+| Google Trends · TikTok Creative Center | Pesquisa de tendências | Gratuitos |
 | Windsor.ai | Métricas de todas as redes e dados de concorrentes *(opcional)* | Pago a partir do plano básico |
 | Refero Styles · What Ships | Referências de design e de animação | Gratuitos |
 | HyperFrames | Composição e montagem dos vídeos | Código aberto |
@@ -319,6 +348,12 @@ A parte de texto sim, mas lâminas, vídeo, programas de conferência e registro
 
 **Posso usar para várias empresas?**
 Sim. Cada empresa tem a sua própria pasta. Abra o Claude Code dentro da pasta da empresa com que vai trabalhar, e o time mexe só nela.
+
+**Como a equipe sabe o que postar sem abrir o Claude?**
+Pela aba **semana** da planilha. Cada linha traz o link da pasta `final/` da peça, a legenda pronta e o que fazer depois (fixar comentário, figurinha, resposta no direct). A aba **como usar** explica o passo a passo.
+
+**A pasta ficou bagunçada com versões antigas. O que faço?**
+Peça "organiza a pasta". A auditoria mostra o que está fora do lugar; o que é seguro (cópias, pacotes, arquivos de trabalho) ela arruma com o seu ok, e o que é dúvida (qual versão vale) ela pergunta.
 
 **Uma atualização pode apagar o histórico de alguma empresa?**
 Não. As atualizações mudam só o motor. A estrutura das pastas é ajustada sem apagar nem sobrescrever nada, e tudo fica anotado no `status-implantacao.md`.

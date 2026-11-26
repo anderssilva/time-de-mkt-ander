@@ -9,7 +9,7 @@ description: Cria carrosséis para Instagram e LinkedIn de qualquer empresa, do 
 
 > **Arquivos recebidos:** todo arquivo que o usuário enviar no chat é guardado na pasta da empresa antes de ser usado, com `scripts/guardar-arquivo.py` (veja `${CLAUDE_PLUGIN_ROOT}/referencias/arquivos-recebidos.md`).
 
-> **Pasta organizada:** nada fica solto na raiz da pasta da empresa; salve cada arquivo direto no lugar certo (tudo de uma peça vai na pasta da peça). Veja `${CLAUDE_PLUGIN_ROOT}/referencias/organizacao-pasta.md`.
+> **Pasta organizada:** nada fica solto na raiz da pasta da empresa e só existe **uma versão viva** de cada arquivo (nada de `-v2` ou `-AAAA-MM-DD` ao lado do original). Na peça: `texto.md`, `final/` (só o que vai ao ar) e `trabalho/` (o resto). Veja `${CLAUDE_PLUGIN_ROOT}/referencias/organizacao-pasta.md`.
 
 > **Economia:** siga `${CLAUDE_PLUGIN_ROOT}/referencias/economia.md` (modelo certo para cada tarefa, folha de revisão em vez de abrir cada imagem, uma peça por conversa).
 
@@ -81,9 +81,15 @@ Com tudo aprovado, grave o `texto.md` na pasta da peça (é ele que o controle d
 | 2 | conteudo | claro | rótulo: O problema / título: ... / texto: ... |
 | 3 | acao | claro | número: 01 / título: ... / passos: ...; ...; ... / na prática: ... |
 ...
-## Legenda do post
-## Derivado para LinkedIn (texto do post que acompanha o PDF)
+## Legenda (Instagram)
+## Legenda (LinkedIn)
+## Primeiro comentário (fixar)
+## Palavra-chave
+(a palavra que a pessoa comenta ou manda no direct, quando houver)
+## Resposta no direct
+(mensagem pronta para quem mandar a palavra-chave, com o link do material)
 ```
+Os títulos dessas seções são fixos: o `postar.py` lê o arquivo e preenche a aba **postar** da planilha com eles.
 A legenda e o derivado para LinkedIn são escritos **depois** do texto das lâminas aprovado e validados numa mensagem só. Confira a legenda com `scripts/legenda.py` antes de mostrar.
 
 ## Passo 3. Identidade da empresa (uma vez por empresa)
@@ -108,12 +114,12 @@ Se ainda não existir `00-contexto/carrossel-marca.json`, crie a partir do `desi
 
 ## Passo 4. Gerar as lâminas
 1. Requisitos (confira; se faltar, peça autorização antes de instalar): Python 3, `pip install playwright pillow` e `python3 -m playwright install chromium`.
-2. Crie `carrossel/laminas.json` na pasta da peça, com `"marca_arquivo"` apontando para `00-contexto/carrossel-marca.json` e as lâminas aprovadas (tipos: capa, conteudo, acao, lista, numero, citacao, comparacao, cta). O formato completo está no cabeçalho do script.
+2. Crie `trabalho/carrossel/laminas.json` na pasta da peça, com `"marca_arquivo"` apontando para `00-contexto/carrossel-marca.json` e as lâminas aprovadas (tipos: capa, conteudo, acao, lista, numero, citacao, comparacao, cta). O formato completo está no cabeçalho do script.
    - Foto na capa: use o banco (`fotos/fotos.md`); ajuste o enquadramento com `"foto_posicao"` (ex.: `"center 20%"`). Prefira retrato de meio corpo, vertical, em alta resolução.
-3. **Valide sem gerar imagens:** `python3 "${CLAUDE_PLUGIN_ROOT}/skills/carrossel/scripts/renderizar.py" <pasta da peça>/carrossel/laminas.json --so-validar`
+3. **Valide sem gerar imagens:** `python3 "${CLAUDE_PLUGIN_ROOT}/skills/carrossel/scripts/renderizar.py" <pasta da peça>/trabalho/carrossel/laminas.json --so-validar`
    O script confere contraste, quantidade de palavras, tamanho da capa e arquivos ausentes. Corrija os erros antes de seguir.
 4. **Prova visual (rodada 3, só quando precisar):** no primeiro carrossel da empresa, quando o design mudar ou quando houver foto na capa, gere só a capa e uma lâmina de ação (`--laminas 1,3`) e peça aprovação do visual. Nos carrosséis seguintes, pule esta etapa.
-5. **Gere todas:** o mesmo comando sem `--laminas`. Saem `01.png`, `02.png`… e `carrossel-linkedin.pdf`. Leia os avisos (por exemplo, texto encostando no rodapé) e corrija.
+5. **Gere todas:** o mesmo comando sem `--laminas`. Saem `01.png`, `02.png`… e `carrossel-linkedin.pdf` em `trabalho/carrossel/`. Leia os avisos (por exemplo, texto encostando no rodapé) e corrija.
 6. **Ajustes depois de gerado:** refaça só as lâminas alteradas com `--laminas 4,6` e, no fim, gere tudo uma vez para atualizar o PDF.
    - Se o destaque da marca não tiver contraste em fundo claro, o script troca automaticamente por marca-texto. Isso é esperado; informe o responsável na primeira vez.
 

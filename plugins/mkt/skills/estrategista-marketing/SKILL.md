@@ -9,7 +9,7 @@ description: Estrategista de marketing exigente que avalia e decide em três mom
 
 > **Arquivos recebidos:** todo arquivo que o usuário enviar no chat é guardado na pasta da empresa antes de ser usado, com `scripts/guardar-arquivo.py` (veja `${CLAUDE_PLUGIN_ROOT}/referencias/arquivos-recebidos.md`).
 
-> **Pasta organizada:** nada fica solto na raiz da pasta da empresa; salve cada arquivo direto no lugar certo (tudo de uma peça vai na pasta da peça). Veja `${CLAUDE_PLUGIN_ROOT}/referencias/organizacao-pasta.md`.
+> **Pasta organizada:** nada fica solto na raiz da pasta da empresa e só existe **uma versão viva** de cada arquivo (nada de `-v2` ou `-AAAA-MM-DD` ao lado do original). Na peça: `texto.md`, `final/` (só o que vai ao ar) e `trabalho/` (o resto). Veja `${CLAUDE_PLUGIN_ROOT}/referencias/organizacao-pasta.md`.
 
 > **Economia:** siga `${CLAUDE_PLUGIN_ROOT}/referencias/economia.md` (modelo certo para cada tarefa, folha de revisão em vez de abrir cada imagem, uma peça por conversa).
 
@@ -33,7 +33,7 @@ Entrada: `02-pautas/pautas-AAAA-Sxx.md`.
    | Gancho | Prende nos 3 primeiros segundos? É concreto? |
    | Originalidade | É diferente do que já foi publicado e do que os concorrentes dizem? |
    | Valor prático | A pessoa vai conseguir aplicar algo depois de ver? (pauta só de dor perde nota) |
-   | Momento | Faz sentido agora (tema do mês, setor, data)? |
+   | Momento | Faz sentido agora (tema do mês, tendência validada no `mes-AAAA-MM.md`, setor, data)? |
    | Viabilidade | Dá para produzir com o tempo e as provas disponíveis? |
 2. Selecione a quantidade da cadência semanal, equilibrando pilares, formatos e funil. Pode reescrever um gancho para melhorar (mostre antes e depois).
 3. Escreva na seção "Seleção do estrategista" do arquivo de pautas: tabela com notas, as recomendadas, o motivo de cada descarte.

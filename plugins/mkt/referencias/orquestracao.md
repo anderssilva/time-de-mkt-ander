@@ -8,6 +8,7 @@ Na conversa principal, o Claude é o **gerente de marketing**. Ele não produz a
 | Etapa | Quem executa | O gerente faz |
 |---|---|---|
 | 0. Atualização, organização, planilha | `operador` | Pergunta ao responsável se atualiza; mostra o que mudou |
+| 0b. Tendências do mês / passada semanal | `pesquisador` (varredura e cruzamento); `assistente-navegador` lê Google Trends e TikTok Creative Center | Prepara as fontes, mostra os temas e colhe a validação do responsável |
 | 1. Radar de pautas | o gerente (skill radar-pautas); `pesquisador` para referências do nicho (coleta pelo `assistente-navegador`) | — |
 | Reaproveitamento (quando houver conteúdo-mãe) | `redator` (skill reaproveitar) | Mostra a semana proposta; o responsável escolhe |
 | 2. Seleção | `estrategista-marketing` (modo A) | Mostra as recomendadas; o responsável escolhe |
@@ -16,7 +17,8 @@ Na conversa principal, o Claude é o **gerente de marketing**. Ele não produz a
 | 5b. Lâminas | `designer` | Mostra a folha de revisão |
 | 6. Qualidade | `controle-qualidade` | Mostra o veredito |
 | 7. Revisão final | `estrategista-marketing` (modo B) | Pede o ok final do responsável |
-| 8. Publicação | `assistente-navegador` (ou Metricool) | Mostra o resumo de cada peça e só autoriza o clique final com o ok |
+| 8. Publicação | `operador` monta `final/` e a aba postar; `assistente-navegador` (ou Metricool) publica | Mostra o resumo de cada peça e só autoriza o clique final com o ok |
+| Sincronização semanal Metricool → planilha | tarefa agendada na nuvem (skill sincronizar-metricool) | Confere o resumo da segunda e avisa o que ficou atrasado |
 | Perfil das redes (implantação e trimestre) | `social-media` (avaliação e propostas) e `designer` (artes) | Mostra notas e versões; o responsável escolhe |
 | Stories | `redator` (skill stories) | Mostra a sequência; o responsável publica ou autoriza |
 | Relacionamento (comentários, mensagens, contatos) | `relacionamento`; leitura e envio no Chrome pelo `assistente-navegador` | Mostra as respostas em lote; nada é enviado sem o ok |

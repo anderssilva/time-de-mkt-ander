@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Registro de marketing por empresa (cinco tabelas: publicacoes, ideias, plano, melhorias, contatos).
+"""Registro de marketing por empresa (seis tabelas: postar, publicacoes, ideias, plano, melhorias, contatos).
+
+"postar" é a central de postagem da equipe: uma linha por postagem (peça × rede, ou cada story),
+com tudo o que é preciso para publicar (arquivos, legenda, primeiro comentário, figurinhas, resposta
+no direct) e, depois, o link do post e os números. Os cabeçalhos dela são em português simples, para a equipe.
 
 Duas formas de guardar, escolhidas na implantação (arquivo registro/fonte.json):
 - "csv" (padrão): os CSV em <pasta da empresa>/registro/ são a fonte oficial.
@@ -9,6 +13,7 @@ Duas formas de guardar, escolhidas na implantação (arquivo registro/fonte.json
 Uso (de dentro da pasta da empresa, onde o caminho é "."; ou passando o caminho da pasta):
   python3 registro.py iniciar   <pasta>
   python3 registro.py proximo   <pasta> publicacoes|ideias|melhorias|contatos
+  python3 registro.py semana    <pasta> [AAAA-MM-DD]      o que postar nos 7 dias a partir da data (aba postar)
   python3 registro.py adicionar <pasta> <tabela> '{"campo": "valor", ...}'
   python3 registro.py atualizar <pasta> <tabela> <id> '{"campo": "valor", ...}'
   python3 registro.py listar    <pasta> <tabela> [campo=valor ...]
@@ -34,7 +39,15 @@ REF_PLANILHAS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__f
 ESPELHO_VALIDO_MIN = 30
 _AVISADO = False
 
+POSTAR = ["id", "data", "hora", "rede", "formato", "como publica", "arquivos (link)", "legenda (copiar e colar)",
+          "primeiro comentário (fixar)", "marcações", "figurinhas e instruções", "palavra-chave",
+          "resposta no direct (copiar e colar)", "link do material", "status", "link do post", "feito por", "feito em",
+          "alcance", "curtidas", "comentários", "salvamentos", "compartilhamentos", "métricas em", "observações"]
+ALIASES = {"onde postar": "rede", "feito por / data": "feito por", "observacoes": "observações", "link": "link do post",
+           "arquivos": "arquivos (link)", "legenda": "legenda (copiar e colar)"}
+
 TABELAS = {
+    "postar": ("", POSTAR),
     "publicacoes": ("P", ["id", "data_publicacao", "semana", "canal", "formato", "pilar", "tema", "gancho", "angulo",
                           "resumo", "cta", "pasta", "link", "status", "nota_estrategista", "nota_qualidade",
                           "aprovado_por", "data_aprovacao", "alcance", "curtidas", "comentarios", "salvamentos",
@@ -48,6 +61,7 @@ TABELAS = {
                        "proximo_passo", "data_proximo", "observacoes"]),
 }
 STATUS = {
+    "postar": {"em produção", "pronto", "agendado", "publicado", "atrasado", "cancelado"},
     "publicacoes": {"ideia", "aprovado", "em produção", "em revisão", "pronto", "agendado", "publicado", "descartado"},
     "melhorias": {"proposta", "aprovada", "incorporada", "recusada"},
     "contatos": {"novo", "respondido", "em conversa", "oportunidade", "cliente", "descartado"},
@@ -104,7 +118,8 @@ def registrar_pendente(emp, tab, acao, linha):
     if not modo_planilhas(emp):
         return
     cols = TABELAS[tab][1]
-    reg = {"tabela": tab, "acao": acao, "id": linha.get("id", ""), "valores": [linha.get(c, "") for c in cols]}
+    reg = {"tabela": tab, "acao": acao, "id": linha.get("id", ""), "valores": [linha.get(c, "") for c in cols],
+           "campos": {c: linha.get(c, "") for c in cols}}
     with open(os.path.join(emp, "registro", ".pendentes.jsonl"), "a", encoding="utf-8") as f:
         f.write(json.dumps(reg, ensure_ascii=False) + "\n")
     print(f"PLANILHA: alteração pendente em '{tab}'. Envie para a Planilha Google (passo 'Enviar' em {REF_PLANILHAS}).")
@@ -142,7 +157,7 @@ def espelhar(emp, tab, arquivo):
         valores = valores.get("values", [])
     if not valores:
         sys.exit(f"Aba {tab} vazia: a planilha precisa ter ao menos a linha de cabeçalho (registro.py cabecalhos).")
-    cab = [str(c).strip() for c in valores[0]]
+    cab = [ALIASES.get(str(c).strip().lower(), str(c).strip()) for c in valores[0]]
     cols = TABELAS[tab][1]
     faltam = [c for c in cols if c not in cab]
     sobram = [c for c in cab if c and c not in cols]
@@ -210,7 +225,7 @@ def iniciar(emp):
 def proximo(emp, tab):
     pref = TABELAS[tab][0]
     if not pref:
-        sys.exit("Esta tabela não usa id.")
+        sys.exit("Esta tabela não gera id sozinha (em postar, o id é Pnnn-IG, Pnnn-LI, Pnnn-S1...).")
     nums = [int(m.group(1)) for l in ler(emp, tab) if (m := re.fullmatch(pref + r"(\d+)", l.get("id", "")))]
     return f"{pref}{(max(nums) + 1 if nums else 1):03d}"
 
@@ -228,10 +243,16 @@ def validar(tab, dados):
 def adicionar(emp, tab, dados):
     validar(tab, dados)
     linhas = ler(emp, tab)
+    if tab == "postar" and not dados.get("id"):
+        sys.exit("Em postar, informe o id (Pnnn-IG, Pnnn-LI, Pnnn-TT, Pnnn-S1...).")
     if TABELAS[tab][0]:
         dados.setdefault("id", proximo(emp, tab))
         if any(l["id"] == dados["id"] for l in linhas):
             sys.exit(f"Id {dados['id']} já existe em {tab}.")
+    if tab == "postar":
+        dados.setdefault("status", "pronto")
+        if any(l["id"] == dados["id"] for l in linhas):
+            sys.exit(f"Id {dados['id']} já existe em postar. Use atualizar.")
     if tab == "ideias":
         dados.setdefault("data", date.today().isoformat())
     if tab == "contatos":
@@ -303,6 +324,32 @@ def melhoria_parecida(emp, problema):
         print(f"{n:.2f} {l['id']} ({l['status']}, {l['ocorrencias']}x) {l['problema']} -> {l['regra_proposta']}")
 
 
+def data_br(t):
+    for fmt in ("%d/%m/%Y", "%Y-%m-%d", "%d/%m/%y"):
+        try:
+            return datetime.strptime(str(t).strip()[:10], fmt).date()
+        except ValueError:
+            pass
+    return None
+
+
+def semana(emp, inicio=None):
+    ini = datetime.strptime(inicio, "%Y-%m-%d").date() if inicio else date.today()
+    linhas = [l for l in ler(emp, "postar") if (d := data_br(l.get("data"))) and 0 <= (d - ini).days < 7
+              and l.get("status") not in ("cancelado",)]
+    linhas.sort(key=lambda l: (data_br(l["data"]), l.get("hora", "")))
+    if not linhas:
+        print("Nada na aba postar para os próximos 7 dias.")
+    for l in linhas:
+        print(f"{l['data']} {l.get('hora',''):<16} {l['id']:<9} {l.get('rede',''):<18} {l.get('formato',''):<22} "
+              f"{l.get('como publica',''):<24} {l.get('status','')}")
+    atrasados = [l for l in ler(emp, "postar") if (d := data_br(l.get("data"))) and d < date.today()
+                 and l.get("status") in ("pronto", "agendado")]
+    if atrasados:
+        print(f"\nATENÇÃO: {len(atrasados)} postagem(ns) com data passada ainda sem 'publicado': "
+              + ", ".join(l["id"] for l in atrasados))
+
+
 def main():
     a = sys.argv[1:]
     if a[:1] == ["cabecalhos"]:
@@ -313,6 +360,8 @@ def main():
     cmd, emp = a[0], a[1].rstrip("/")
     if cmd == "iniciar":
         iniciar(emp)
+    elif cmd == "semana":
+        semana(emp, a[2] if len(a) > 2 else None)
     elif cmd == "proximo":
         print(proximo(emp, a[2]))
     elif cmd == "adicionar":
